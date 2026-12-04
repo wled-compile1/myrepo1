@@ -1,0 +1,455 @@
+Repo to build:
+https://api.github.com/repos/wled/WLED/zipball/v16.0.1
+Enviroment to build:
+
+[hub75]
+;; Shared values for all HUB75 build envs.
+
+;; Core HUB75 flags - common to every HUB75 build
+build_flags =
+  -D WLED_ENABLE_HUB75MATRIX
+  -D NO_GFX ; disable GFX library usage, we do not need it
+  -D NO_FAST_FUNCTIONS ; no fast line drawing functions (used by GFX, saves 1k of flash)
+  -D NO_CIE1931 ;; disable driver-internal gamma correction
+  ; -D WLED_HUB75_EXTRA_BUFFER ; enable extra drawing buffer (use in case you see image tearing on large setups >8000 LEDs)
+  -D WLED_DEBUG_BUS
+  -D LED_TYPES=TYPE_HUB75MATRIX_HS
+  ; -D WLED_DEBUG
+
+;; Default I2S mic pins disabled (HUB75 uses GPIOs that would otherwise clash).
+;; Envs that wire up a real mic should NOT include this and define I2S_*PIN themselves.
+i2s_disable_flags = -D SR_DMTYPE=1 -D I2S_SDPIN=-1 -D I2S_CKPIN=-1 -D I2S_WSPIN=-1 -D MCLK_PIN=-1  ;; Disable to prevent pin clash
+
+;; Pinned HUB75 driver libraries
+lib_deps = https://github.com/mrfaptastic/ESP32-HUB75-MatrixPanel-DMA.git#f17fb7fe9d487e9643f919eb5aeedea8d9d1f8d7 ;; 3.0.14
+
+;; Extra flags shared by all S3-based HUB75 builds
+s3_build_flags =
+  -DARDUINO_USB_CDC_ON_BOOT=1 ;; -DARDUINO_USB_MODE=1      ;; for boards with USB-OTG connector only (USBCDC or "TinyUSB")
+  -DBOARD_HAS_PSRAM
+  -DLOLIN_WIFI_FIX ; seems to work much better with this (sets lower TX power)
+  -D WLED_WATCHDOG_TIMEOUT=0
+  -D S3_LCD_DIV_NUM=20 ;; Attempt to fix wifi performance issue when panel active with S3 chips
+
+[env:custom_build]
+extends = env:esp32s3dev_4MB_qspi_hub75
+[env:esp32s3dev_16MB_opi_hub75]
+;; MOONHUB HUB75 adapter board (lilygo T7-S3 with 16MB flash and octal PSRAM)
+extends = env:esp32s3dev_8MB_opi
+board = lilygo-t7-s3
+board_build.partitions = ${esp32.extreme_partitions}   ;; for 16MB flash (overrides large_partitions for 8MB)
+;; Note: real I2S mic pins are wired here, so we do NOT include ${hub75.i2s_disable_flags}.
+build_flags = ${common.build_flags} ${esp32s3.build_flags} ${hub75.build_flags} ${hub75.s3_build_flags}
+              -D WLED_RELEASE_NAME=\"ESP32-S3_16MB_opi_HUB75\"
+              -D SEENGREAT_V2_PINOUT ;; HUB75 pinout
+              -D LEDPIN=14 -D BTNPIN=0 -D RLYPIN=15 -D IRPIN=-1 -D AUDIOPIN=-1 ;; defaults that avoid pin conflicts with HUB75
+              -D SR_DMTYPE=1 -D I2S_SDPIN=10 -D I2S_CKPIN=11 -D I2S_WSPIN=12 -D MCLK_PIN=-1  ;; I2S mic
+lib_deps = ${esp32s3.lib_deps}
+           ${hub75.lib_deps}
+
+Hacks to apply:
+
+--2026-12-04 19:16:11--  https://api.github.com/repos/wled/WLED/zipball/v16.0.1
+Resolving api.github.com (api.github.com)... 140.82.112.6
+Connecting to api.github.com (api.github.com)|140.82.112.6|:443... connected.
+HTTP request sent, awaiting response... 302 Found
+Location: https://codeload.github.com/wled/WLED/legacy.zip/refs/tags/v16.0.1 [following]
+--2026-12-04 19:16:12--  https://codeload.github.com/wled/WLED/legacy.zip/refs/tags/v16.0.1
+Resolving codeload.github.com (codeload.github.com)... 140.82.112.10
+Connecting to codeload.github.com (codeload.github.com)|140.82.112.10|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [application/zip]
+Saving to: ‘/tmp/WLEDtemp/mm.zip’
+
+     0K .......... .......... .......... .......... .......... 4.18M
+    50K .......... .......... .......... .......... .......... 2.07M
+   100K .......... .......... .......... .......... ..........  131M
+   150K .......... .......... .......... .......... .......... 9.08M
+   200K .......... .......... .......... .......... .......... 8.60M
+   250K .......... .......... .......... .......... .......... 98.8M
+   300K .......... .......... .......... .......... ..........  153M
+   350K .......... .......... .......... .......... ..........  166M
+   400K .......... .......... .......... .......... .......... 10.0M
+   450K .......... .......... .......... .......... ..........  163M
+   500K .......... .......... .......... .......... ..........  152M
+   550K .......... .......... .......... .......... .......... 9.13M
+   600K .......... .......... .......... .......... ..........  123M
+   650K .......... .......... .......... .......... .......... 88.8M
+   700K .......... .......... .......... .......... .......... 93.5M
+   750K .......... .......... .......... .......... ..........  151M
+   800K .......... .......... .......... .......... .......... 38.7M
+   850K .......... .......... .......... .......... ..........  137M
+   900K .......... .......... .......... .......... .......... 54.2M
+   950K .......... .......... .......... .......... ..........  143M
+  1000K .......... .......... .......... .......... .......... 29.7M
+  1050K .......... .......... .......... .......... ..........  100M
+  1100K .......... .......... .......... .......... .......... 51.5M
+  1150K .......... .......... .......... .......... .......... 13.7M
+  1200K .......... .......... .......... .......... .......... 17.3M
+  1250K .......... .......... .......... .......... ..........  638K
+  1300K .......... .......... .......... .......... .......... 80.4M
+  1350K .......... .......... .......... .......... .......... 93.4M
+  1400K .......... .......... .......... .......... ..........  104M
+  1450K .......... .......... .......... .......... .......... 98.5M
+  1500K .......... .......... .......... .......... ..........  122M
+  1550K .......... .......... .......... .......... ..........  157M
+  1600K .......... .......... .......... .......... ..........  103M
+  1650K .......... .......... .......... .......... ..........  164M
+  1700K .......... .......... .......... .......... ..........  112M
+  1750K .......... .......... .......... .......... ..........  112M
+  1800K .......... .......... .......... .......... .......... 83.7M
+  1850K .......... .......... .......... .......... ..........  109M
+  1900K .......... .......... .......... .......... ..........  129M
+  1950K .......... .......... .......... .......... ..........  120M
+  2000K .......... .......... .......... .......... ..........  118M
+  2050K .......... .......... .......... .......... ..........  110M
+  2100K .......... .......... .......... .......... ..........  116M
+  2150K .......... .......... .......... .......... ..........  108M
+  2200K .......... .......... .......... .......... ..........  108M
+  2250K .......... .......... .......... .......... .......... 60.1M
+  2300K .......... .......... .......... .......... .......... 55.4M
+  2350K .......... .......... .......... .......... .......... 86.5M
+  2400K .......... .......... .......... .......... .......... 86.0M
+  2450K .......... .......... .......... .......... .......... 93.5M
+  2500K .......... .......... .......... .......... .......... 90.4M
+  2550K .......... .......... .......... .......... .......... 84.2M
+  2600K .......... .......... .......... .......... .......... 91.8M
+  2650K .......... .......... .......... .......... .......... 78.2M
+  2700K .......... .......... .......... .......... ..........  142M
+  2750K .......... .......... .......... .......... ..........  169M
+  2800K .......... .......... .......... .......... ..........  146M
+  2850K .......... .......... .......... .......... ..........  123M
+  2900K .......... .......... .......... .......... ..........  162M
+  2950K .......... .......... .......... .......... ..........  160M
+  3000K .......... .......... .......... .......... ..........  153M
+  3050K .......... .......... .......... .......... .......... 34.0M
+  3100K .......... .......... .......... .......... .......... 73.3M
+  3150K .......... .......... .......... .......... ..........  167M
+  3200K .......... .......... .......... .......... ..........  101M
+  3250K .......... .......... .......... .......... .......... 17.7M
+  3300K .......... .......... .......... .......... .......... 40.1M
+  3350K .......... .......... .......... .......... .......... 8.86M
+  3400K .......... .......... .......... .......... .......... 95.9M
+  3450K .......... .......... .......... .......... .......... 30.5M
+  3500K .......... .......... .......... .......... .......... 11.1M
+  3550K .......... .......... .......... .......... .......... 66.6M
+  3600K .......... .......... .......... .......... .......... 80.6M
+  3650K .......... .......... .......... .......... .......... 33.4M
+  3700K .......... .......... .......... .......... .......... 20.3M
+  3750K .......... .......... .......... .......... .......... 6.08M
+  3800K .......... .......... .......... .......... .......... 77.4M
+  3850K .......... .......... .......... .......... ..........  141M
+  3900K .......... .......... .......... .......... .......... 5.99M
+  3950K .......... .......... .......... .......... ..........  134M
+  4000K .......... .......... .......... .......... ..........  114M
+  4050K .......... .......... .......... .......... .......... 86.8M
+  4100K .......... .......... .......... .......... .......... 8.83M
+  4150K .......... .......... .......... .......... ..........  103M
+  4200K .......... .......... .......... .......... ..........  137M
+  4250K .......... .......... .......... .......... .......... 40.6M
+  4300K .......... .......... .......... .......... .......... 16.8M
+  4350K .......... .......... .......... .......... .......... 5.57M
+  4400K .......... .......... .......... .......... .......... 91.1M
+  4450K .......... .......... .......... .......... ..........  132M
+  4500K .......... .......... .......... .......... .......... 1.99M
+  4550K .......... .......... .......... .......... .......... 67.4M
+  4600K .......... .......... .......... .......... .......... 74.7M
+  4650K .......... .......... .......... .......... .......... 86.1M
+  4700K .......... .......... .......... .......... .......... 63.0M
+  4750K .......... .......... .......... .......... .......... 53.6M
+  4800K .......... .......... .......... .......... .......... 53.9M
+  4850K .......... .......... .......... .......... ..........  116M
+  4900K .......... .......... .......... .......... ..........  124M
+  4950K .......... .......... .......... .......... ..........  123M
+  5000K .......... .......... .......... .......... ..........  124M
+  5050K .......... .......... .......... .......... ..........  119M
+  5100K .......... .......... .......... .......... ..........  126M
+  5150K .......... .......... .......... .......... ..........  126M
+  5200K .......... .......... .......... .......... .......... 2.19M
+  5250K .......... .......... .......... .......... .......... 33.5M
+  5300K .......... .......... .......... .......... .......... 39.4M
+  5350K .......... .......... .......... .......... .......... 81.9M
+  5400K .......... .......... .......... .......... ..........  127M
+  5450K .......... .......... .......... .......... ..........  122M
+  5500K .......... .......... .......... .......... ..........  124M
+  5550K .......... .......... .......... .......... .......... 93.8M
+  5600K .......... .......... .......... .......... .......... 79.2M
+  5650K .......... .......... .......... .......... ..........  110M
+  5700K .......... .......... .......... .......... ..........  129M
+  5750K .......... .......... .......... .......... ..........  126M
+  5800K .......... .......... .......... .......... ..........  111M
+  5850K .......... .......... .......... .......... ..........  117M
+  5900K .......... .......... .......... .......... ..........  116M
+  5950K .......... .......... .......... .......... ..........  124M
+  6000K .......... .......... .......... .......... ..........  110M
+  6050K .......... .......... .......... .......... .......... 1.65M
+  6100K .......... .......... .......... .......... .......... 87.4M
+  6150K .......... .......... .......... .......... ..........  139M
+  6200K .......... .......... .......... .......... ..........  134M
+  6250K .......... .......... .......... .......... ..........  147M
+  6300K .......... .......... .......... .......... ..........  133M
+  6350K .......... .......... .......... .......... ..........  111M
+  6400K .......... .......... .......... .......... .......... 90.1M
+  6450K .......... .......... .......... .......... ..........  139M
+  6500K .......... .......... .......... .......... ..........  126M
+  6550K .......... .......... .......... .......... ..........  131M
+  6600K .......... .......... .......... .......... ..........  130M
+  6650K .......... .......... .......... .......... ..........  141M
+  6700K .......... .......... .......... .......... .......... 92.4M
+  6750K .......... .......... .......... .......... .......... 43.1M
+  6800K .......... .......... .......... .......... ..........  127M
+  6850K .......... .......... .......... .......... ..........  141M
+  6900K .......... .......... .......... .......... ..........  140M
+  6950K .......... .......... .......... .......... .......... 55.8M
+  7000K .......... .......... .......... .......... .......... 56.2M
+  7050K .......... .......... .......... .......... ..........  133M
+  7100K .......... .......... .......... .......... ..........  137M
+  7150K .......... .......... .......... .......... ..........  150M
+  7200K .......... .......... .......... .......... .......... 2.48M
+  7250K .......... .......... .......... .......... ..........  123M
+  7300K .......... .......... .......... .......... ..........  129M
+  7350K .......... .......... .......... .......... ..........  137M
+  7400K .......... .......... .......... .......... ..........  114M
+  7450K .......... .......... .......... .......... ..........  123M
+  7500K .......... .......... .......... .......... ..........  154M
+  7550K .......... .......... .......... .......... ..........  154M
+  7600K .......... .......... .......... .......... ..........  130M
+  7650K .......... .......... .......... .......... ..........  157M
+  7700K .......... .......... .......... .......... ..........  141M
+  7750K .......... .......... .......... .......... ..........  133M
+  7800K .......... .......... .......... .......... ..........  119M
+  7850K .......... .......... .......... .......... ..........  123M
+  7900K .......... .......... .......... .......... ..........  141M
+  7950K .......... .......... .......... .......... ..........  155M
+  8000K .......... .......... .......... .......... ..........  148M
+  8050K .......... .......... .......... .......... .......... 2.82M
+  8100K .......... .......... .......... .......... ..........  112M
+  8150K .......... .......... .......... .......... ..........  144M
+  8200K .......... .......... .......... .......... ..........  133M
+  8250K .......... .......... .......... .......... ..........  108M
+  8300K .......... .......... .......... .......... ..........  126M
+  8350K .......... .......... .......... .......... ..........  122M
+  8400K .......... .......... .......... .......... ..........  120M
+  8450K .......... .......... .......... .......... ..........  100M
+  8500K .......... .......... .......... .......... ..........  160M
+  8550K .......... .......... .......... .......... ..........  167M
+  8600K .......... .......... .......... .......... ..........  163M
+  8650K .......... .......... .......... .......... ..........  162M
+  8700K .......... .......... .......... .......... .......... 12.7M
+  8750K .......... .......... .......... .......... .......... 4.24M
+  8800K .......... .......... .......... .......... ..........  118M
+  8850K .......... .......... .......... .......... ..........  111M
+  8900K .......... .......... .......... .......... ..........  145M
+  8950K .......... .......... .......... .......... ..........  141M
+  9000K .......... .......... .......... .......... ..........  168M
+  9050K .......... .......... .......... .......... .......... 6.56M
+  9100K .......... .......... .......... .......... ..........  117M
+  9150K .......... .......... .......... .......... ..........  171M
+  9200K .......... .......... .......... .......... ..........  162M
+  9250K .......... .......... .......... .......... ..........  157M
+  9300K .......... .......... .......... .......... .......... 4.74M
+  9350K .......... .......... .......... .......... ..........  135M
+  9400K .......... .......... .......... .......... ..........  126M
+  9450K .......... .......... .......... .......... ..........  156M
+  9500K .......... .......... .......... .......... ..........  161M
+  9550K .......... .......... .......... .......... ..........  161M
+  9600K .......... .......... .......... .......... .......... 22.7M
+  9650K .......... .......... .......... .......... .......... 42.9M
+  9700K .......... .......... .......... .......... .......... 18.9M
+  9750K .......... .......... .......... .......... .......... 1.17M
+  9800K .......... .......... .......... .......... ..........  108M
+  9850K .......... .......... .......... .......... .......... 72.6M
+  9900K .......... .......... .......... .......... ..........  125M
+  9950K .......... .......... .......... .......... ..........  148M
+ 10000K .......... .......... .......... .......... ..........  126M
+ 10050K .......... .......... .......... .......... ..........  147M
+ 10100K .......... .......... .......... .......... ..........  152M
+ 10150K .......... .......... .......... .......... ..........  107M
+ 10200K .......... .......... .......... .......... ..........  116M
+ 10250K .......... .......... .......... .......... ..........  119M
+ 10300K .......... .......... .......... .......... ..........  156M
+ 10350K .......... .......... .......... .......... ..........  163M
+ 10400K .......... .......... .......... .......... ..........  102M
+ 10450K .......... .......... .......... .......... .......... 23.1M
+ 10500K .......... .......... .......... .......... .......... 84.2M
+ 10550K .......... .......... .......... .......... .......... 26.3M
+ 10600K .......... .......... .......... .......... .......... 40.8M
+ 10650K .......... .......... .......... .......... ..........  130M
+ 10700K .......... .......... .......... .......... ..........  115M
+ 10750K .......... .......... .......... .......... ..........  135M
+ 10800K .......... .......... .......... .......... ..........  159M
+ 10850K .......... .......... .......... .......... .......... 7.36M
+ 10900K .......... .......... .......... .......... .......... 2.70M
+ 10950K .......... .......... .......... .......... ..........  144M
+ 11000K .......... .......... .......... .......... .......... 26.3M
+ 11050K .......... .......... .......... .......... .......... 5.63M
+ 11100K .......... .......... .......... .......... .......... 8.22M
+ 11150K .......... .......... .......... .......... .......... 9.67M
+ 11200K .......... .......... .......... .......... .......... 4.50M
+ 11250K .......... .......... .......... .......... .......... 35.2M
+ 11300K .......... .......... .......... .......... .......... 8.47M
+ 11350K .......... .......... .......... .......... .......... 14.3M
+ 11400K .......... .......... .......... .......... .......... 10.1M
+ 11450K .......... .......... .......... .......... .......... 8.24M
+ 11500K .......... .......... .......... .......... .......... 8.39M
+ 11550K .......... .......... .......... .......... .......... 5.78M
+ 11600K .......... .......... .......... .......... .......... 23.7M
+ 11650K .......... .......... .......... .......... .......... 8.99M
+ 11700K .......... .......... .......... .......... .......... 23.4M
+ 11750K .......... .......... .......... .......... .......... 9.74M
+ 11800K .......... .......... .......... .......... .......... 18.9M
+ 11850K .......... .......... .......... .......... .......... 10.6M
+ 11900K .......... .......... .......... .......... .......... 31.1M
+ 11950K .......... .......... .......... ........              16.2M=0.6s
+
+2026-12-04 19:16:12 (19.6 MB/s) - ‘/tmp/WLEDtemp/mm.zip’ saved [12276451]
+
+
+added 66 packages, and audited 67 packages in 2s
+
+14 packages are looking for funding
+  run `npm fund` for details
+
+4 vulnerabilities (3 moderate, 1 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+InvalidProjectConfError: Invalid '/tmp/WLEDtemp/wled-WLED-29b389d/platformio.ini' (project configuration file): 'While reading from '/tmp/WLEDtemp/wled-WLED-29b389d/platformio.ini' [line 896]: section 'hub75' already exists'
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 111, in read
+    self._parser.read(path, "utf-8")
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/configparser.py", line 705, in read
+    self._read(fp, filename)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/configparser.py", line 1080, in _read
+    raise DuplicateSectionError(sectname, fpname,
+configparser.DuplicateSectionError: While reading from '/tmp/WLEDtemp/wled-WLED-29b389d/platformio.ini' [line 896]: section 'hub75' already exists
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/bin/pio", line 6, in <module>
+    sys.exit(main())
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/__main__.py", line 134, in main
+    maintenance.on_platformio_exit()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/maintenance.py", line 68, in on_platformio_exit
+    telemetry.on_exit()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/telemetry.py", line 177, in on_exit
+    TelemetryLogger().send()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/util.py", line 132, in get_instance
+    _instances[cls] = cls(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/telemetry.py", line 78, in __init__
+    self._http_session = HTTPSession()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/http.py", line 52, in __init__
+    self.headers.update({"User-Agent": app.get_user_agent()})
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 284, in get_user_agent
+    if not get_setting("enable_telemetry"):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 215, in get_setting
+    with State() as state:
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 95, in __init__
+    self.path = resolve_state_path("core_dir", "appstate.json")
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 84, in resolve_state_path
+    state_dir = ProjectConfig.get_instance().get("platformio", conf_option_dir)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 524, in get_instance
+    instance = {"mtime": mtime, "config": ProjectConfig(path)}
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 99, in __init__
+    self.read(path, parse_extra)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 113, in read
+    raise exception.InvalidProjectConfError(path, str(exc)) from exc
+platformio.project.exception.InvalidProjectConfError: Invalid '/tmp/WLEDtemp/wled-WLED-29b389d/platformio.ini' (project configuration file): 'While reading from '/tmp/WLEDtemp/wled-WLED-29b389d/platformio.ini' [line 896]: section 'hub75' already exists'
+Exception ignored in atexit callback: <function _finalize at 0x737945cdadd0>
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/telemetry.py", line 313, in _finalize
+    telemetry = TelemetryLogger()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/util.py", line 132, in get_instance
+    _instances[cls] = cls(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/telemetry.py", line 78, in __init__
+    self._http_session = HTTPSession()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/http.py", line 52, in __init__
+    self.headers.update({"User-Agent": app.get_user_agent()})
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 284, in get_user_agent
+    if not get_setting("enable_telemetry"):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 215, in get_setting
+    with State() as state:
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 95, in __init__
+    self.path = resolve_state_path("core_dir", "appstate.json")
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 84, in resolve_state_path
+    state_dir = ProjectConfig.get_instance().get("platformio", conf_option_dir)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 524, in get_instance
+    instance = {"mtime": mtime, "config": ProjectConfig(path)}
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 99, in __init__
+    self.read(path, parse_extra)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 113, in read
+    raise exception.InvalidProjectConfError(path, str(exc)) from exc
+platformio.project.exception.InvalidProjectConfError: Invalid '/tmp/WLEDtemp/wled-WLED-29b389d/platformio.ini' (project configuration file): 'While reading from '/tmp/WLEDtemp/wled-WLED-29b389d/platformio.ini' [line 896]: section 'hub75' already exists'
+InvalidProjectConfError: Invalid '/tmp/WLEDtemp/wled-WLED-29b389d/platformio.ini' (project configuration file): 'While reading from '/tmp/WLEDtemp/wled-WLED-29b389d/platformio.ini' [line 896]: section 'hub75' already exists'
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 111, in read
+    self._parser.read(path, "utf-8")
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/configparser.py", line 705, in read
+    self._read(fp, filename)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/configparser.py", line 1080, in _read
+    raise DuplicateSectionError(sectname, fpname,
+configparser.DuplicateSectionError: While reading from '/tmp/WLEDtemp/wled-WLED-29b389d/platformio.ini' [line 896]: section 'hub75' already exists
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/bin/pio", line 6, in <module>
+    sys.exit(main())
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/__main__.py", line 134, in main
+    maintenance.on_platformio_exit()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/maintenance.py", line 68, in on_platformio_exit
+    telemetry.on_exit()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/telemetry.py", line 177, in on_exit
+    TelemetryLogger().send()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/util.py", line 132, in get_instance
+    _instances[cls] = cls(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/telemetry.py", line 78, in __init__
+    self._http_session = HTTPSession()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/http.py", line 52, in __init__
+    self.headers.update({"User-Agent": app.get_user_agent()})
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 284, in get_user_agent
+    if not get_setting("enable_telemetry"):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 215, in get_setting
+    with State() as state:
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 95, in __init__
+    self.path = resolve_state_path("core_dir", "appstate.json")
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 84, in resolve_state_path
+    state_dir = ProjectConfig.get_instance().get("platformio", conf_option_dir)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 524, in get_instance
+    instance = {"mtime": mtime, "config": ProjectConfig(path)}
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 99, in __init__
+    self.read(path, parse_extra)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 113, in read
+    raise exception.InvalidProjectConfError(path, str(exc)) from exc
+platformio.project.exception.InvalidProjectConfError: Invalid '/tmp/WLEDtemp/wled-WLED-29b389d/platformio.ini' (project configuration file): 'While reading from '/tmp/WLEDtemp/wled-WLED-29b389d/platformio.ini' [line 896]: section 'hub75' already exists'
+Exception ignored in atexit callback: <function _finalize at 0x702ec8a57490>
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/telemetry.py", line 313, in _finalize
+    telemetry = TelemetryLogger()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/util.py", line 132, in get_instance
+    _instances[cls] = cls(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/telemetry.py", line 78, in __init__
+    self._http_session = HTTPSession()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/http.py", line 52, in __init__
+    self.headers.update({"User-Agent": app.get_user_agent()})
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 284, in get_user_agent
+    if not get_setting("enable_telemetry"):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 215, in get_setting
+    with State() as state:
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 95, in __init__
+    self.path = resolve_state_path("core_dir", "appstate.json")
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 84, in resolve_state_path
+    state_dir = ProjectConfig.get_instance().get("platformio", conf_option_dir)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 524, in get_instance
+    instance = {"mtime": mtime, "config": ProjectConfig(path)}
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 99, in __init__
+    self.read(path, parse_extra)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 113, in read
+    raise exception.InvalidProjectConfError(path, str(exc)) from exc
+platformio.project.exception.InvalidProjectConfError: Invalid '/tmp/WLEDtemp/wled-WLED-29b389d/platformio.ini' (project configuration file): 'While reading from '/tmp/WLEDtemp/wled-WLED-29b389d/platformio.ini' [line 896]: section 'hub75' already exists'
