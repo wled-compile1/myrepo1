@@ -1,0 +1,453 @@
+Repo to build:
+https://github.com/wled/WLED/archive/refs/heads/16_x.zip
+Enviroment to build:
+[env:custom_build]
+board = lolin_s3_mini ;; -S3 mini, 4MB flash 2MB PSRAM
+platform = ${esp32s3.platform}
+platform_packages = ${esp32s3.platform_packages}
+upload_speed = 921600
+build_unflags = ${common.build_unflags}
+build_flags = ${common.build_flags} ${esp32s3.build_flags} -D WLED_RELEASE_NAME="ESP32-S3_4M_qspi"
+-D ARDUINO_USB_CDC_ON_BOOT=1 -D ARDUINO_USB_MODE=1      ;; for boards with USB-OTG connector only (USBCDC or "TinyUSB")
+-D BOARD_HAS_PSRAM
+-D LOLIN_WIFI_FIX ; seems to work much better with this
+-D WLED_WATCHDOG_TIMEOUT=0
+-D WLED_BOOTUPDELAY=1000
+-D WLED_ENABLE_DMX
+lib_deps = ${esp32s3.lib_deps}
+board_build.partitions = ${esp32.default_partitions}
+board_build.f_flash = 80000000L
+board_build.flash_mode = qio
+monitor_filters = esp32_exception_decoder
+custom_usermods =  
+Hacks to apply:
+
+--2026-12-05 16:34:51--  https://github.com/wled/WLED/archive/refs/heads/16_x.zip
+Resolving github.com (github.com)... 140.82.113.3
+Connecting to github.com (github.com)|140.82.113.3|:443... connected.
+HTTP request sent, awaiting response... 302 Found
+Location: https://codeload.github.com/wled/WLED/zip/refs/heads/16_x [following]
+--2026-12-05 16:34:51--  https://codeload.github.com/wled/WLED/zip/refs/heads/16_x
+Resolving codeload.github.com (codeload.github.com)... 140.82.114.10
+Connecting to codeload.github.com (codeload.github.com)|140.82.114.10|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [application/zip]
+Saving to: ‘/tmp/WLEDtemp/mm.zip’
+
+     0K .......... .......... .......... .......... ..........  780K
+    50K .......... .......... .......... .......... .......... 1.52M
+   100K .......... .......... .......... .......... ..........  143M
+   150K .......... .......... .......... .......... .......... 1.53M
+   200K .......... .......... .......... .......... ..........  138M
+   250K .......... .......... .......... .......... ..........  186M
+   300K .......... .......... .......... .......... ..........  207M
+   350K .......... .......... .......... .......... .......... 1.56M
+   400K .......... .......... .......... .......... ..........  158M
+   450K .......... .......... .......... .......... ..........  188M
+   500K .......... .......... .......... .......... ..........  204M
+   550K .......... .......... .......... .......... ..........  219M
+   600K .......... .......... .......... .......... ..........  192M
+   650K .......... .......... .......... .......... .......... 1.60M
+   700K .......... .......... .......... .......... ..........  207M
+   750K .......... .......... .......... .......... .......... 56.0M
+   800K .......... .......... .......... .......... ..........  165M
+   850K .......... .......... .......... .......... ..........  108M
+   900K .......... .......... .......... .......... ..........  144M
+   950K .......... .......... .......... .......... ..........  219M
+  1000K .......... .......... .......... .......... ..........  225M
+  1050K .......... .......... .......... .......... ..........  205M
+  1100K .......... .......... .......... .......... ..........  219M
+  1150K .......... .......... .......... .......... ..........  189M
+  1200K .......... .......... .......... .......... ..........  198M
+  1250K .......... .......... .......... .......... ..........  180M
+  1300K .......... .......... .......... .......... ..........  218M
+  1350K .......... .......... .......... .......... .......... 1.75M
+  1400K .......... .......... .......... .......... ..........  168M
+  1450K .......... .......... .......... .......... ..........  197M
+  1500K .......... .......... .......... .......... .......... 23.1M
+  1550K .......... .......... .......... .......... ..........  174M
+  1600K .......... .......... .......... .......... ..........  194M
+  1650K .......... .......... .......... .......... ..........  192M
+  1700K .......... .......... .......... .......... ..........  192M
+  1750K .......... .......... .......... .......... ..........  194M
+  1800K .......... .......... .......... .......... ..........  213M
+  1850K .......... .......... .......... .......... ..........  194M
+  1900K .......... .......... .......... .......... ..........  220M
+  1950K .......... .......... .......... .......... ..........  209M
+  2000K .......... .......... .......... .......... ..........  215M
+  2050K .......... .......... .......... .......... ..........  220M
+  2100K .......... .......... .......... .......... ..........  217M
+  2150K .......... .......... .......... .......... ..........  203M
+  2200K .......... .......... .......... .......... ..........  220M
+  2250K .......... .......... .......... .......... ..........  216M
+  2300K .......... .......... .......... .......... ..........  220M
+  2350K .......... .......... .......... .......... ..........  215M
+  2400K .......... .......... .......... .......... ..........  209M
+  2450K .......... .......... .......... .......... ..........  216M
+  2500K .......... .......... .......... .......... ..........  206M
+  2550K .......... .......... .......... .......... ..........  222M
+  2600K .......... .......... .......... .......... ..........  209M
+  2650K .......... .......... .......... .......... .......... 1.99M
+  2700K .......... .......... .......... .......... ..........  167M
+  2750K .......... .......... .......... .......... ..........  184M
+  2800K .......... .......... .......... .......... ..........  223M
+  2850K .......... .......... .......... .......... ..........  215M
+  2900K .......... .......... .......... .......... ..........  216M
+  2950K .......... .......... .......... .......... ..........  216M
+  3000K .......... .......... .......... .......... .......... 68.3M
+  3050K .......... .......... .......... .......... ..........  176M
+  3100K .......... .......... .......... .......... ..........  186M
+  3150K .......... .......... .......... .......... ..........  187M
+  3200K .......... .......... .......... .......... ..........  188M
+  3250K .......... .......... .......... .......... ..........  191M
+  3300K .......... .......... .......... .......... ..........  186M
+  3350K .......... .......... .......... .......... ..........  185M
+  3400K .......... .......... .......... .......... ..........  225M
+  3450K .......... .......... .......... .......... ..........  179M
+  3500K .......... .......... .......... .......... ..........  190M
+  3550K .......... .......... .......... .......... ..........  171M
+  3600K .......... .......... .......... .......... ..........  181M
+  3650K .......... .......... .......... .......... ..........  188M
+  3700K .......... .......... .......... .......... ..........  206M
+  3750K .......... .......... .......... .......... ..........  213M
+  3800K .......... .......... .......... .......... ..........  206M
+  3850K .......... .......... .......... .......... ..........  211M
+  3900K .......... .......... .......... .......... ..........  219M
+  3950K .......... .......... .......... .......... ..........  215M
+  4000K .......... .......... .......... .......... ..........  218M
+  4050K .......... .......... .......... .......... ..........  209M
+  4100K .......... .......... .......... .......... ..........  215M
+  4150K .......... .......... .......... .......... ..........  222M
+  4200K .......... .......... .......... .......... ..........  218M
+  4250K .......... .......... .......... .......... ..........  210M
+  4300K .......... .......... .......... .......... ..........  196M
+  4350K .......... .......... .......... .......... ..........  220M
+  4400K .......... .......... .......... .......... ..........  217M
+  4450K .......... .......... .......... .......... ..........  212M
+  4500K .......... .......... .......... .......... ..........  192M
+  4550K .......... .......... .......... .......... ..........  220M
+  4600K .......... .......... .......... .......... ..........  211M
+  4650K .......... .......... .......... .......... ..........  217M
+  4700K .......... .......... .......... .......... ..........  208M
+  4750K .......... .......... .......... .......... ..........  213M
+  4800K .......... .......... .......... .......... ..........  214M
+  4850K .......... .......... .......... .......... ..........  218M
+  4900K .......... .......... .......... .......... ..........  210M
+  4950K .......... .......... .......... .......... ..........  209M
+  5000K .......... .......... .......... .......... ..........  212M
+  5050K .......... .......... .......... .......... ..........  218M
+  5100K .......... .......... .......... .......... ..........  208M
+  5150K .......... .......... .......... .......... ..........  210M
+  5200K .......... .......... .......... .......... ..........  107M
+  5250K .......... .......... .......... .......... ..........  172M
+  5300K .......... .......... .......... .......... .......... 2.61M
+  5350K .......... .......... .......... .......... ..........  181M
+  5400K .......... .......... .......... .......... ..........  171M
+  5450K .......... .......... .......... .......... ..........  204M
+  5500K .......... .......... .......... .......... ..........  196M
+  5550K .......... .......... .......... .......... ..........  193M
+  5600K .......... .......... .......... .......... ..........  181M
+  5650K .......... .......... .......... .......... ..........  222M
+  5700K .......... .......... .......... .......... ..........  209M
+  5750K .......... .......... .......... .......... ..........  218M
+  5800K .......... .......... .......... .......... ..........  208M
+  5850K .......... .......... .......... .......... ..........  213M
+  5900K .......... .......... .......... .......... ..........  212M
+  5950K .......... .......... .......... .......... ..........  196M
+  6000K .......... .......... .......... .......... ..........  198M
+  6050K .......... .......... .......... .......... .......... 3.66M
+  6100K .......... .......... .......... .......... ..........  169M
+  6150K .......... .......... .......... .......... ..........  155M
+  6200K .......... .......... .......... .......... ..........  132M
+  6250K .......... .......... .......... .......... ..........  149M
+  6300K .......... .......... .......... .......... ..........  139M
+  6350K .......... .......... .......... .......... ..........  148M
+  6400K .......... .......... .......... .......... ..........  165M
+  6450K .......... .......... .......... .......... ..........  154M
+  6500K .......... .......... .......... .......... ..........  176M
+  6550K .......... .......... .......... .......... ..........  157M
+  6600K .......... .......... .......... .......... ..........  199M
+  6650K .......... .......... .......... .......... ..........  165M
+  6700K .......... .......... .......... .......... ..........  155M
+  6750K .......... .......... .......... .......... ..........  207M
+  6800K .......... .......... .......... .......... .......... 90.6M
+  6850K .......... .......... .......... .......... ..........  106M
+  6900K .......... .......... .......... .......... .......... 91.5M
+  6950K .......... .......... .......... .......... .......... 97.2M
+  7000K .......... .......... .......... .......... ..........  128M
+  7050K .......... .......... .......... .......... ..........  133M
+  7100K .......... .......... .......... .......... ..........  158M
+  7150K .......... .......... .......... .......... ..........  161M
+  7200K .......... .......... .......... .......... .......... 2.29M
+  7250K .......... .......... .......... .......... ..........  138M
+  7300K .......... .......... .......... .......... ..........  132M
+  7350K .......... .......... .......... .......... ..........  195M
+  7400K .......... .......... .......... .......... ..........  149M
+  7450K .......... .......... .......... .......... ..........  165M
+  7500K .......... .......... .......... .......... ..........  138M
+  7550K .......... .......... .......... .......... ..........  142M
+  7600K .......... .......... .......... .......... ..........  140M
+  7650K .......... .......... .......... .......... ..........  148M
+  7700K .......... .......... .......... .......... ..........  155M
+  7750K .......... .......... .......... .......... ..........  214M
+  7800K .......... .......... .......... .......... ..........  204M
+  7850K .......... .......... .......... .......... ..........  220M
+  7900K .......... .......... .......... .......... ..........  218M
+  7950K .......... .......... .......... .......... ..........  218M
+  8000K .......... .......... .......... .......... ..........  207M
+  8050K .......... .......... .......... .......... .......... 3.22M
+  8100K .......... .......... .......... .......... ..........  123M
+  8150K .......... .......... .......... .......... ..........  163M
+  8200K .......... .......... .......... .......... ..........  153M
+  8250K .......... .......... .......... .......... ..........  147M
+  8300K .......... .......... .......... .......... ..........  164M
+  8350K .......... .......... .......... .......... ..........  115M
+  8400K .......... .......... .......... .......... ..........  164M
+  8450K .......... .......... .......... .......... ..........  175M
+  8500K .......... .......... .......... .......... ..........  174M
+  8550K .......... .......... .......... .......... ..........  216M
+  8600K .......... .......... .......... .......... ..........  217M
+  8650K .......... .......... .......... .......... ..........  216M
+  8700K .......... .......... .......... .......... .......... 14.0M
+  8750K .......... .......... .......... .......... .......... 4.34M
+  8800K .......... .......... .......... .......... ..........  150M
+  8850K .......... .......... .......... .......... ..........  149M
+  8900K .......... .......... .......... .......... ..........  167M
+  8950K .......... .......... .......... .......... ..........  161M
+  9000K .......... .......... .......... .......... ..........  186M
+  9050K .......... .......... .......... .......... .......... 7.59M
+  9100K .......... .......... .......... .......... ..........  115M
+  9150K .......... .......... .......... .......... ..........  121M
+  9200K .......... .......... .......... .......... ..........  127M
+  9250K .......... .......... .......... .......... ..........  175M
+  9300K .......... .......... .......... .......... .......... 5.29M
+  9350K .......... .......... .......... .......... ..........  125M
+  9400K .......... .......... .......... .......... ..........  150M
+  9450K .......... .......... .......... .......... ..........  149M
+  9500K .......... .......... .......... .......... ..........  167M
+  9550K .......... .......... .......... .......... ..........  154M
+  9600K .......... .......... .......... .......... ..........  109M
+  9650K .......... .......... .......... .......... .......... 18.5M
+  9700K .......... .......... .......... .......... .......... 24.7M
+  9750K .......... .......... .......... .......... .......... 1.25M
+  9800K .......... .......... .......... .......... ..........  141M
+  9850K .......... .......... .......... .......... ..........  149M
+  9900K .......... .......... .......... .......... ..........  136M
+  9950K .......... .......... .......... .......... ..........  189M
+ 10000K .......... .......... .......... .......... ..........  213M
+ 10050K .......... .......... .......... .......... ..........  207M
+ 10100K .......... .......... .......... .......... ..........  161M
+ 10150K .......... .......... .......... .......... ..........  176M
+ 10200K .......... .......... .......... .......... ..........  154M
+ 10250K .......... .......... .......... .......... .......... 56.3M
+ 10300K .......... .......... .......... .......... ..........  169M
+ 10350K .......... .......... .......... .......... .......... 96.6M
+ 10400K .......... .......... .......... .......... ..........  144M
+ 10450K .......... .......... .......... .......... ..........  152M
+ 10500K .......... .......... .......... .......... ..........  142M
+ 10550K .......... .......... .......... .......... ..........  198M
+ 10600K .......... .......... .......... .......... ..........  216M
+ 10650K .......... .......... .......... .......... ..........  208M
+ 10700K .......... .......... .......... .......... ..........  207M
+ 10750K .......... .......... .......... .......... ..........  208M
+ 10800K .......... .......... .......... .......... .......... 11.2M
+ 10850K .......... .......... .......... .......... .......... 9.40M
+ 10900K .......... .......... .......... .......... .......... 2.30M
+ 10950K .......... .......... .......... .......... .......... 91.1M
+ 11000K .......... .......... .......... .......... ..........  188M
+ 11050K .......... .......... .......... .......... .......... 8.40M
+ 11100K .......... .......... .......... .......... .......... 7.09M
+ 11150K .......... .......... .......... .......... .......... 6.93M
+ 11200K .......... .......... .......... .......... .......... 16.0M
+ 11250K .......... .......... .......... .......... .......... 6.79M
+ 11300K .......... .......... .......... .......... .......... 15.6M
+ 11350K .......... .......... .......... .......... .......... 9.04M
+ 11400K .......... .......... .......... .......... .......... 13.5M
+ 11450K .......... .......... .......... .......... .......... 8.27M
+ 11500K .......... .......... .......... .......... .......... 10.2M
+ 11550K .......... .......... .......... .......... .......... 4.69M
+ 11600K .......... .......... .......... .......... .......... 38.5M
+ 11650K .......... .......... .......... .......... .......... 11.8M
+ 11700K .......... .......... .......... .......... .......... 18.5M
+ 11750K .......... .......... .......... .......... .......... 16.3M
+ 11800K .......... .......... .......... .......... .......... 26.2M
+ 11850K .......... .......... .......... .......... .......... 8.16M
+ 11900K .......... .......... .......... .......... .......... 17.1M
+ 11950K .......... .......... .......... .......... .......... 16.0M
+ 12000K ..                                                      113M=0.6s
+
+2026-12-05 16:34:52 (20.8 MB/s) - ‘/tmp/WLEDtemp/mm.zip’ saved [12290938]
+
+
+added 66 packages, and audited 67 packages in 893ms
+
+14 packages are looking for funding
+  run `npm fund` for details
+
+3 moderate severity vulnerabilities
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+InvalidProjectConfError: Invalid '/tmp/WLEDtemp/WLED-16_x/platformio.ini' (project configuration file): 'Source contains parsing errors: '/tmp/WLEDtemp/WLED-16_x/platformio.ini'
+	[line 907]: '-D BOARD_HAS_PSRAM\n'
+	[line 908]: '-D LOLIN_WIFI_FIX ; seems to work much better with this\n'
+	[line 911]: '-D WLED_ENABLE_DMX\n''
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 111, in read
+    self._parser.read(path, "utf-8")
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/configparser.py", line 705, in read
+    self._read(fp, filename)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/configparser.py", line 1126, in _read
+    raise e
+configparser.ParsingError: Source contains parsing errors: '/tmp/WLEDtemp/WLED-16_x/platformio.ini'
+	[line 907]: '-D BOARD_HAS_PSRAM\n'
+	[line 908]: '-D LOLIN_WIFI_FIX ; seems to work much better with this\n'
+	[line 911]: '-D WLED_ENABLE_DMX\n'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/bin/pio", line 6, in <module>
+    sys.exit(main())
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/__main__.py", line 134, in main
+    maintenance.on_platformio_exit()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/maintenance.py", line 68, in on_platformio_exit
+    telemetry.on_exit()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/telemetry.py", line 177, in on_exit
+    TelemetryLogger().send()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/util.py", line 132, in get_instance
+    _instances[cls] = cls(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/telemetry.py", line 78, in __init__
+    self._http_session = HTTPSession()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/http.py", line 52, in __init__
+    self.headers.update({"User-Agent": app.get_user_agent()})
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 284, in get_user_agent
+    if not get_setting("enable_telemetry"):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 215, in get_setting
+    with State() as state:
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 95, in __init__
+    self.path = resolve_state_path("core_dir", "appstate.json")
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 84, in resolve_state_path
+    state_dir = ProjectConfig.get_instance().get("platformio", conf_option_dir)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 524, in get_instance
+    instance = {"mtime": mtime, "config": ProjectConfig(path)}
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 99, in __init__
+    self.read(path, parse_extra)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 113, in read
+    raise exception.InvalidProjectConfError(path, str(exc)) from exc
+platformio.project.exception.InvalidProjectConfError: Invalid '/tmp/WLEDtemp/WLED-16_x/platformio.ini' (project configuration file): 'Source contains parsing errors: '/tmp/WLEDtemp/WLED-16_x/platformio.ini'
+	[line 907]: '-D BOARD_HAS_PSRAM\n'
+	[line 908]: '-D LOLIN_WIFI_FIX ; seems to work much better with this\n'
+	[line 911]: '-D WLED_ENABLE_DMX\n''
+Exception ignored in atexit callback: <function _finalize at 0x7c10b18eadd0>
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/telemetry.py", line 313, in _finalize
+    telemetry = TelemetryLogger()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/util.py", line 132, in get_instance
+    _instances[cls] = cls(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/telemetry.py", line 78, in __init__
+    self._http_session = HTTPSession()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/http.py", line 52, in __init__
+    self.headers.update({"User-Agent": app.get_user_agent()})
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 284, in get_user_agent
+    if not get_setting("enable_telemetry"):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 215, in get_setting
+    with State() as state:
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 95, in __init__
+    self.path = resolve_state_path("core_dir", "appstate.json")
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 84, in resolve_state_path
+    state_dir = ProjectConfig.get_instance().get("platformio", conf_option_dir)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 524, in get_instance
+    instance = {"mtime": mtime, "config": ProjectConfig(path)}
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 99, in __init__
+    self.read(path, parse_extra)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 113, in read
+    raise exception.InvalidProjectConfError(path, str(exc)) from exc
+platformio.project.exception.InvalidProjectConfError: Invalid '/tmp/WLEDtemp/WLED-16_x/platformio.ini' (project configuration file): 'Source contains parsing errors: '/tmp/WLEDtemp/WLED-16_x/platformio.ini'
+	[line 907]: '-D BOARD_HAS_PSRAM\n'
+	[line 908]: '-D LOLIN_WIFI_FIX ; seems to work much better with this\n'
+	[line 911]: '-D WLED_ENABLE_DMX\n''
+InvalidProjectConfError: Invalid '/tmp/WLEDtemp/WLED-16_x/platformio.ini' (project configuration file): 'Source contains parsing errors: '/tmp/WLEDtemp/WLED-16_x/platformio.ini'
+	[line 907]: '-D BOARD_HAS_PSRAM\n'
+	[line 908]: '-D LOLIN_WIFI_FIX ; seems to work much better with this\n'
+	[line 911]: '-D WLED_ENABLE_DMX\n''
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 111, in read
+    self._parser.read(path, "utf-8")
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/configparser.py", line 705, in read
+    self._read(fp, filename)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/configparser.py", line 1126, in _read
+    raise e
+configparser.ParsingError: Source contains parsing errors: '/tmp/WLEDtemp/WLED-16_x/platformio.ini'
+	[line 907]: '-D BOARD_HAS_PSRAM\n'
+	[line 908]: '-D LOLIN_WIFI_FIX ; seems to work much better with this\n'
+	[line 911]: '-D WLED_ENABLE_DMX\n'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/bin/pio", line 6, in <module>
+    sys.exit(main())
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/__main__.py", line 134, in main
+    maintenance.on_platformio_exit()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/maintenance.py", line 68, in on_platformio_exit
+    telemetry.on_exit()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/telemetry.py", line 177, in on_exit
+    TelemetryLogger().send()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/util.py", line 132, in get_instance
+    _instances[cls] = cls(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/telemetry.py", line 78, in __init__
+    self._http_session = HTTPSession()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/http.py", line 52, in __init__
+    self.headers.update({"User-Agent": app.get_user_agent()})
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 284, in get_user_agent
+    if not get_setting("enable_telemetry"):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 215, in get_setting
+    with State() as state:
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 95, in __init__
+    self.path = resolve_state_path("core_dir", "appstate.json")
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 84, in resolve_state_path
+    state_dir = ProjectConfig.get_instance().get("platformio", conf_option_dir)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 524, in get_instance
+    instance = {"mtime": mtime, "config": ProjectConfig(path)}
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 99, in __init__
+    self.read(path, parse_extra)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 113, in read
+    raise exception.InvalidProjectConfError(path, str(exc)) from exc
+platformio.project.exception.InvalidProjectConfError: Invalid '/tmp/WLEDtemp/WLED-16_x/platformio.ini' (project configuration file): 'Source contains parsing errors: '/tmp/WLEDtemp/WLED-16_x/platformio.ini'
+	[line 907]: '-D BOARD_HAS_PSRAM\n'
+	[line 908]: '-D LOLIN_WIFI_FIX ; seems to work much better with this\n'
+	[line 911]: '-D WLED_ENABLE_DMX\n''
+Exception ignored in atexit callback: <function _finalize at 0x762bcd453490>
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/telemetry.py", line 313, in _finalize
+    telemetry = TelemetryLogger()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/util.py", line 132, in get_instance
+    _instances[cls] = cls(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/telemetry.py", line 78, in __init__
+    self._http_session = HTTPSession()
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/http.py", line 52, in __init__
+    self.headers.update({"User-Agent": app.get_user_agent()})
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 284, in get_user_agent
+    if not get_setting("enable_telemetry"):
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 215, in get_setting
+    with State() as state:
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 95, in __init__
+    self.path = resolve_state_path("core_dir", "appstate.json")
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/app.py", line 84, in resolve_state_path
+    state_dir = ProjectConfig.get_instance().get("platformio", conf_option_dir)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 524, in get_instance
+    instance = {"mtime": mtime, "config": ProjectConfig(path)}
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 99, in __init__
+    self.read(path, parse_extra)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/platformio/project/config.py", line 113, in read
+    raise exception.InvalidProjectConfError(path, str(exc)) from exc
+platformio.project.exception.InvalidProjectConfError: Invalid '/tmp/WLEDtemp/WLED-16_x/platformio.ini' (project configuration file): 'Source contains parsing errors: '/tmp/WLEDtemp/WLED-16_x/platformio.ini'
+	[line 907]: '-D BOARD_HAS_PSRAM\n'
+	[line 908]: '-D LOLIN_WIFI_FIX ; seems to work much better with this\n'
+	[line 911]: '-D WLED_ENABLE_DMX\n''
