@@ -1,0 +1,339 @@
+Build 20261213161115PQyYLr1YVX: https://github.com/wled/WLED/archive/refs/tags/nightly.zip, base environment esp32dev, hacks -
+Repo to build:
+https://github.com/wled/WLED/archive/refs/tags/nightly.zip
+Environment to build:
+[env:custom_build]
+extends = env:esp32dev
+build_flags = ${env:esp32dev.build_flags} -D WLED_ENABLE_HUB75MATRIX
+Hacks to apply:
+$ npm install
+
+added 68 packages, and audited 69 packages in 869ms
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+3 moderate severity vulnerabilities
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+(exit code 0)
+$ pio run -e custom_build
+********************************************************************************
+If you like PlatformIO, please:
+- star it on GitHub > https://github.com/platformio/platformio-core
+- follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+- try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+********************************************************************************
+
+Processing custom_build (board: esp32dev; platform: https://github.com/tasmota/platform-espressif32/releases/download/2026.05.50/platform-espressif32.zip; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+*** use existing my_config.h ***
+Installing node packages
+npm ci
+
+added 68 packages, and audited 69 packages in 536ms
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+3 moderate severity vulnerabilities
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm run build
+
+> wled@17.0.0-devV5 build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+Web UI is already built
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (2026.5.50) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, esp-prog-2, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - contrib-piohome @ 3.4.4 
+ - framework-arduinoespressif32 @ 3.3.8+sha.f2a3fa2b 
+ - tool-esp-rom-elfs @ 2024.10.11 
+ - tool-esptoolpy @ 5.2.0 
+ - tool-xtensa-esp-elf-gdb @ 16.3.0+20250913 
+ - toolchain-xtensa-esp-elf @ 15.2.0+20251204
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 41 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- AsyncTCP @ 3.4.10
+|-- AnimatedGIF @ 1.4.7
+|-- GifDecoder @ 1.1.0+sha.bc3af18
+|-- esp_dmx @ 4.1.0+sha.ed12a290
+|-- IRremoteESP8266 @ 2.9.0
+|-- ESPAsyncWebServerWLED @ 2.4.2+sha.ac44e32
+|-- AsyncMqttClient @ 0.9.0
+|-- esp-rx-pbuf-lifetime @ 1.0.0+sha.de1e073
+|-- audioreactive_v1
+|-- ESPmDNS @ 3.3.8
+|-- Hash @ 3.3.8
+|-- Wire @ 3.3.8
+|-- Update @ 3.3.8
+|-- ESP_HostedOTA @ 3.3.8
+|-- WiFi @ 3.3.8
+|-- ArduinoOTA @ 3.3.8
+|-- DNSServer @ 3.3.8
+|-- Ethernet @ 3.3.8
+|-- LittleFS @ 3.3.8
+|-- SPI @ 3.3.8
+|-- wled-ADCmanager
+|-- wled-espnow
+|-- ESP32 Async UDP @ 3.3.8
+|-- WebServer @ 3.3.8
+Building in release mode
+Compiling .pio/build/custom_build/lib903/esp-rx-pbuf-lifetime/netif_rx_pbuf.c.o
+Compiling .pio/build/custom_build/lib903/esp-rx-pbuf-lifetime/wifi_rx_release.c.o
+Compiling .pio/build/custom_build/lib1b6/audioreactive_v1/audio_reactive.cpp.o
+Compiling .pio/build/custom_build/lib982/wled_ADCmanager/wled_ADCmanager.cpp.o
+Compiling .pio/build/custom_build/lib2b2/wled_espnow/wled_espnow.cpp.o
+Compiling .pio/build/custom_build/src/FX.cpp.o
+In file included from wled00/wled.h:209,
+                 from usermods/audioreactive_v1/audio_reactive.cpp:2:
+wled00/bus_manager.h:7:10: fatal error: ESP32-HUB75-MatrixPanel-I2S-DMA.h: No such file or directory
+
+*****************************************************************************************
+* Looking for ESP32-HUB75-MatrixPanel-I2S-DMA.h dependency? Check our library registry!
+*
+* CLI  > platformio lib search "header:ESP32-HUB75-MatrixPanel-I2S-DMA.h"
+* Web  > https://registry.platformio.org/search?q=header:ESP32-HUB75-MatrixPanel-I2S-DMA.h
+*
+*****************************************************************************************
+
+    7 | #include <ESP32-HUB75-MatrixPanel-I2S-DMA.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+*** [.pio/build/custom_build/lib1b6/audioreactive_v1/audio_reactive.cpp.o] Error 1
+In file included from wled00/wled.h:209,
+                 from lib/wled_ADCmanager/wled_ADCmanager.cpp:23:
+wled00/bus_manager.h:7:10: fatal error: ESP32-HUB75-MatrixPanel-I2S-DMA.h: No such file or directory
+
+*****************************************************************************************
+* Looking for ESP32-HUB75-MatrixPanel-I2S-DMA.h dependency? Check our library registry!
+*
+* CLI  > platformio lib search "header:ESP32-HUB75-MatrixPanel-I2S-DMA.h"
+* Web  > https://registry.platformio.org/search?q=header:ESP32-HUB75-MatrixPanel-I2S-DMA.h
+*
+*****************************************************************************************
+
+    7 | #include <ESP32-HUB75-MatrixPanel-I2S-DMA.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from wled00/wled.h:209,
+                 from lib/wled_espnow/wled_espnow.cpp:8:
+wled00/bus_manager.h:7:10: fatal error: ESP32-HUB75-MatrixPanel-I2S-DMA.h: No such file or directory
+
+*****************************************************************************************
+* Looking for ESP32-HUB75-MatrixPanel-I2S-DMA.h dependency? Check our library registry!
+*
+* CLI  > platformio lib search "header:ESP32-HUB75-MatrixPanel-I2S-DMA.h"
+* Web  > https://registry.platformio.org/search?q=header:ESP32-HUB75-MatrixPanel-I2S-DMA.h
+*
+*****************************************************************************************
+
+    7 | #include <ESP32-HUB75-MatrixPanel-I2S-DMA.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+compilation terminated.
+*** [.pio/build/custom_build/lib2b2/wled_espnow/wled_espnow.cpp.o] Error 1
+*** [.pio/build/custom_build/lib982/wled_ADCmanager/wled_ADCmanager.cpp.o] Error 1
+In file included from wled00/wled.h:209,
+                 from wled00/FX.cpp:13:
+wled00/bus_manager.h:7:10: fatal error: ESP32-HUB75-MatrixPanel-I2S-DMA.h: No such file or directory
+
+*****************************************************************************************
+* Looking for ESP32-HUB75-MatrixPanel-I2S-DMA.h dependency? Check our library registry!
+*
+* CLI  > platformio lib search "header:ESP32-HUB75-MatrixPanel-I2S-DMA.h"
+* Web  > https://registry.platformio.org/search?q=header:ESP32-HUB75-MatrixPanel-I2S-DMA.h
+*
+*****************************************************************************************
+
+    7 | #include <ESP32-HUB75-MatrixPanel-I2S-DMA.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+*** [.pio/build/custom_build/src/FX.cpp.o] Error 1
+========================== [FAILED] Took 4.58 seconds ==========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:04.578
+==================== 1 failed, 0 succeeded in 00:00:04.578 ====================
+(exit code 1)
+Build failed, trying once more
+$ pio run -e custom_build
+Processing custom_build (board: esp32dev; platform: https://github.com/tasmota/platform-espressif32/releases/download/2026.05.50/platform-espressif32.zip; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+*** use existing my_config.h ***
+Installing node packages
+npm ci
+
+added 68 packages, and audited 69 packages in 541ms
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+3 moderate severity vulnerabilities
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm run build
+
+> wled@17.0.0-devV5 build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+Web UI is already built
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (2026.5.50) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, esp-prog-2, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - contrib-piohome @ 3.4.4 
+ - framework-arduinoespressif32 @ 3.3.8+sha.f2a3fa2b 
+ - tool-esp-rom-elfs @ 2024.10.11 
+ - tool-esptoolpy @ 5.2.0 
+ - tool-xtensa-esp-elf-gdb @ 16.3.0+20250913 
+ - toolchain-xtensa-esp-elf @ 15.2.0+20251204
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 41 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- AsyncTCP @ 3.4.10
+|-- AnimatedGIF @ 1.4.7
+|-- GifDecoder @ 1.1.0+sha.bc3af18
+|-- esp_dmx @ 4.1.0+sha.ed12a290
+|-- IRremoteESP8266 @ 2.9.0
+|-- ESPAsyncWebServerWLED @ 2.4.2+sha.ac44e32
+|-- AsyncMqttClient @ 0.9.0
+|-- esp-rx-pbuf-lifetime @ 1.0.0+sha.de1e073
+|-- audioreactive_v1
+|-- ESPmDNS @ 3.3.8
+|-- Hash @ 3.3.8
+|-- Wire @ 3.3.8
+|-- Update @ 3.3.8
+|-- ESP_HostedOTA @ 3.3.8
+|-- WiFi @ 3.3.8
+|-- ArduinoOTA @ 3.3.8
+|-- DNSServer @ 3.3.8
+|-- Ethernet @ 3.3.8
+|-- LittleFS @ 3.3.8
+|-- SPI @ 3.3.8
+|-- wled-ADCmanager
+|-- wled-espnow
+|-- ESP32 Async UDP @ 3.3.8
+|-- WebServer @ 3.3.8
+Building in release mode
+Compiling .pio/build/custom_build/lib1b6/audioreactive_v1/audio_reactive.cpp.o
+Compiling .pio/build/custom_build/lib982/wled_ADCmanager/wled_ADCmanager.cpp.o
+Compiling .pio/build/custom_build/lib2b2/wled_espnow/wled_espnow.cpp.o
+Compiling .pio/build/custom_build/src/FX.cpp.o
+In file included from wled00/wled.h:209,
+                 from usermods/audioreactive_v1/audio_reactive.cpp:2:
+wled00/bus_manager.h:7:10: fatal error: ESP32-HUB75-MatrixPanel-I2S-DMA.h: No such file or directory
+
+*****************************************************************************************
+* Looking for ESP32-HUB75-MatrixPanel-I2S-DMA.h dependency? Check our library registry!
+*
+* CLI  > platformio lib search "header:ESP32-HUB75-MatrixPanel-I2S-DMA.h"
+* Web  > https://registry.platformio.org/search?q=header:ESP32-HUB75-MatrixPanel-I2S-DMA.h
+*
+*****************************************************************************************
+
+    7 | #include <ESP32-HUB75-MatrixPanel-I2S-DMA.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+*** [.pio/build/custom_build/lib1b6/audioreactive_v1/audio_reactive.cpp.o] Error 1
+In file included from wled00/wled.h:209,
+                 from lib/wled_ADCmanager/wled_ADCmanager.cpp:23:
+wled00/bus_manager.h:7:10: fatal error: ESP32-HUB75-MatrixPanel-I2S-DMA.h: No such file or directory
+
+*****************************************************************************************
+* Looking for ESP32-HUB75-MatrixPanel-I2S-DMA.h dependency? Check our library registry!
+*
+* CLI  > platformio lib search "header:ESP32-HUB75-MatrixPanel-I2S-DMA.h"
+* Web  > https://registry.platformio.org/search?q=header:ESP32-HUB75-MatrixPanel-I2S-DMA.h
+*
+*****************************************************************************************
+
+    7 | #include <ESP32-HUB75-MatrixPanel-I2S-DMA.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+*** [.pio/build/custom_build/lib982/wled_ADCmanager/wled_ADCmanager.cpp.o] Error 1
+In file included from wled00/wled.h:209,
+                 from lib/wled_espnow/wled_espnow.cpp:8:
+wled00/bus_manager.h:7:10: fatal error: ESP32-HUB75-MatrixPanel-I2S-DMA.h: No such file or directory
+
+*****************************************************************************************
+* Looking for ESP32-HUB75-MatrixPanel-I2S-DMA.h dependency? Check our library registry!
+*
+* CLI  > platformio lib search "header:ESP32-HUB75-MatrixPanel-I2S-DMA.h"
+* Web  > https://registry.platformio.org/search?q=header:ESP32-HUB75-MatrixPanel-I2S-DMA.h
+*
+*****************************************************************************************
+
+    7 | #include <ESP32-HUB75-MatrixPanel-I2S-DMA.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+*** [.pio/build/custom_build/lib2b2/wled_espnow/wled_espnow.cpp.o] Error 1
+In file included from wled00/wled.h:209,
+                 from wled00/FX.cpp:13:
+wled00/bus_manager.h:7:10: fatal error: ESP32-HUB75-MatrixPanel-I2S-DMA.h: No such file or directory
+
+*****************************************************************************************
+* Looking for ESP32-HUB75-MatrixPanel-I2S-DMA.h dependency? Check our library registry!
+*
+* CLI  > platformio lib search "header:ESP32-HUB75-MatrixPanel-I2S-DMA.h"
+* Web  > https://registry.platformio.org/search?q=header:ESP32-HUB75-MatrixPanel-I2S-DMA.h
+*
+*****************************************************************************************
+
+    7 | #include <ESP32-HUB75-MatrixPanel-I2S-DMA.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+*** [.pio/build/custom_build/src/FX.cpp.o] Error 1
+========================== [FAILED] Took 4.40 seconds ==========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:04.397
+==================== 1 failed, 0 succeeded in 00:00:04.397 ====================
+(exit code 1)
