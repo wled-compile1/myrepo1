@@ -1,0 +1,403 @@
+Build 20261214131536ZLjKWTfz2r: https://github.com/wled/WLED/archive/refs/tags/v16.0.1.zip, base environment esp32dev, hacks -
+Repo to build:
+https://github.com/wled/WLED/archive/refs/tags/v16.0.1.zip
+Environment to build:
+[env:custom_build]
+extends = env:esp32dev
+build_flags = ${env:esp32dev.build_flags} -D DATA_PINS=17 -D PIXEL_COUNTS=22 -D ABL_MILLIAMPS_DEFAULT= 2000 -D BTNPIN=27 -D IRPIN=25 -D WLED_DISABLE_MQTT -D WLED_DISABLE_ALEXA -D WLED_DISABLE_HUESYNC -D WLED_DISABLE_LOXONE -D WLED_DISABLE_ADALIGHT -D WLED_DISABLE_2D -D SERVERNAME='"RGB"' -D WLED_BRAND='"ARS"' -D WLED_DISABLE_PIXELFORGE -D WLED_ENABLE_GIF -D SR_DMTYPE=0 -D AUDIOPIN=35 -D USERMOD_DHT=1 -D USERMOD_DHT_DHTTYPE=11 -D USERMOD_DHT_PIN=4
+Hacks to apply:
+$ npm install
+
+added 66 packages, and audited 67 packages in 1s
+
+14 packages are looking for funding
+  run `npm fund` for details
+
+4 vulnerabilities (3 moderate, 1 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+(exit code 0)
+$ pio run -e custom_build
+********************************************************************************
+If you like PlatformIO, please:
+- star it on GitHub > https://github.com/platformio/platformio-core
+- follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+- try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+********************************************************************************
+
+Processing custom_build (board: esp32dev; platform: https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip; framework: arduino)
+--------------------------------------------------------------------------------
+Library Manager: Installing SPI
+Verbose mode can be enabled via `-v, --verbose` option
+*** use existing my_config.h ***
+Installing node packages
+npm ci
+
+added 66 packages, and audited 67 packages in 743ms
+
+14 packages are looking for funding
+  run `npm fund` for details
+
+4 vulnerabilities (3 moderate, 1 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm run build
+
+> wled@16.0.1 build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+Web UI is already built
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (2024.6.0) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 2.0.18+sha.8ba0dc0 
+ - tool-esptoolpy @ 4.7.4 
+ - tool-mklittlefs @ 3.2.0 
+ - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 39 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- AsyncTCP @ 3.4.7
+|-- AnimatedGIF @ 1.4.7
+|-- GifDecoder @ 1.1.0+sha.bc3af18
+|-- esp_dmx @ 3.1.1+sha.47db25d8
+|-- IRremoteESP8266 @ 2.8.2
+|-- NeoPixelBus @ 2.8.4+sha.1d7ff38
+|-- ESPAsyncWebServerWLED @ 2.4.2+sha.39b830c
+|-- AsyncMqttClient @ 0.9.0
+|-- QuickEspNow @ 0.8.1+sha.2985a4a
+|-- audioreactive
+|-- ESPmDNS @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Update @ 2.0.0
+|-- ArduinoOTA @ 2.0.0
+|-- DNSServer @ 2.0.0
+|-- Ethernet @ 2.0.0
+|-- LittleFS @ 2.0.0
+|-- SPI @ 2.0.0
+|-- WiFi @ 2.0.0
+|-- NeoESP32RmtHI
+|-- ESP32 Async UDP @ 2.0.0
+|-- WebServer @ 2.0.0
+Building in release mode
+Compiling .pio/build/custom_build/lib169/audioreactive/audio_reactive.cpp.o
+Compiling .pio/build/custom_build/liba3d/NeoESP32RmtHI/NeoEsp32RmtHI.S.o
+Compiling .pio/build/custom_build/liba3d/NeoESP32RmtHI/NeoEsp32RmtHIMethod.cpp.o
+In file included from wled00/wled.h:190,
+                 from usermods/audioreactive/audio_reactive.cpp:2:
+wled00/const.h:598:29: error: operator '==' has no left operand
+   #if ABL_MILLIAMPS_DEFAULT == 0      // disable ABL
+                             ^~
+wled00/const.h:599:31: error: operator '<' has no left operand
+   #elif ABL_MILLIAMPS_DEFAULT < 250   // make sure value is at least 250
+                               ^
+Compiling .pio/build/custom_build/src/FX.cpp.o
+Compiling .pio/build/custom_build/src/FX_2Dfcn.cpp.o
+In file included from wled00/wled.h:190,
+                 from wled00/FX.cpp:13:
+wled00/const.h:598:29: error: operator '==' has no left operand
+   #if ABL_MILLIAMPS_DEFAULT == 0      // disable ABL
+                             ^~
+In file included from wled00/wled.h:190,
+                 from wled00/FX_2Dfcn.cpp:10:
+wled00/const.h:598:29: error: operator '==' has no left operand
+   #if ABL_MILLIAMPS_DEFAULT == 0      // disable ABL
+                             ^~
+wled00/const.h:599:31: error: operator '<' has no left operand
+   #elif ABL_MILLIAMPS_DEFAULT < 250   // make sure value is at least 250
+                               ^
+wled00/const.h:599:31: error: operator '<' has no left operand
+   #elif ABL_MILLIAMPS_DEFAULT < 250   // make sure value is at least 250
+                               ^
+Compiling .pio/build/custom_build/src/FX_fcn.cpp.o
+In file included from wled00/wled.h:198,
+                 from usermods/audioreactive/audio_reactive.cpp:2:
+wled00/bus_manager.h:472:262: error: expected primary-expression at end of input
+   BusConfig(uint8_t busType, uint8_t* ppins, uint16_t pstart, uint16_t len = 1, uint8_t pcolorOrder = COL_ORDER_GRB, bool rev = false, uint8_t skip = 0, byte aw=RGBW_MODE_MANUAL_ONLY, uint16_t clock_kHz=0U, uint8_t maPerLed=LED_MILLIAMPS_DEFAULT, uint16_t maMax=ABL_MILLIAMPS_DEFAULT, uint8_t driver=0, String sometext = "")
+                                                                                                                                                                                                                                                                      ^
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:14,
+                 from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_types_deprecated.h:63:31: warning: 'adc_digi_pattern_table_t' is deprecated [-Wdeprecated-declarations]
+     adc_digi_pattern_table_t *adc1_pattern;  /*!<Pointer to pattern table for digital controller. The table size defined by `adc1_pattern_len`. */
+                               ^~~~~~~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:14,
+                 from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_types_deprecated.h:39:3: note: declared here
+ } adc_digi_pattern_table_t __attribute__((deprecated));
+   ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:14,
+                 from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_types_deprecated.h:64:31: warning: 'adc_digi_pattern_table_t' is deprecated [-Wdeprecated-declarations]
+     adc_digi_pattern_table_t *adc2_pattern;  /*!<Refer to `adc1_pattern` */
+                               ^~~~~~~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:14,
+                 from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_types_deprecated.h:39:3: note: declared here
+ } adc_digi_pattern_table_t __attribute__((deprecated));
+   ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from usermods/audioreactive/audio_reactive.cpp:164:
+usermods/audioreactive/audio_source.h: In member function 'virtual void I2SAdcSource::initialize(int8_t, int8_t, int8_t, int8_t)':
+usermods/audioreactive/audio_source.h:623:57: warning: 'esp_err_t adc_gpio_init(adc_unit_t, adc_channel_t)' is deprecated [-Wdeprecated-declarations]
+         adc_gpio_init(ADC_UNIT_1, adc_channel_t(channel));
+                                                         ^
+In file included from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:157:11: note: declared here
+ esp_err_t adc_gpio_init(adc_unit_t adc_unit, adc_channel_t channel) __attribute__((deprecated));;
+           ^~~~~~~~~~~~~
+In file included from usermods/audioreactive/audio_reactive.cpp:164:
+usermods/audioreactive/audio_source.h:623:57: warning: 'esp_err_t adc_gpio_init(adc_unit_t, adc_channel_t)' is deprecated [-Wdeprecated-declarations]
+         adc_gpio_init(ADC_UNIT_1, adc_channel_t(channel));
+                                                         ^
+In file included from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:157:11: note: declared here
+ esp_err_t adc_gpio_init(adc_unit_t adc_unit, adc_channel_t channel) __attribute__((deprecated));;
+           ^~~~~~~~~~~~~
+In file included from wled00/wled.h:198,
+                 from wled00/FX_2Dfcn.cpp:10:
+wled00/bus_manager.h:472:262: error: expected primary-expression at end of input
+   BusConfig(uint8_t busType, uint8_t* ppins, uint16_t pstart, uint16_t len = 1, uint8_t pcolorOrder = COL_ORDER_GRB, bool rev = false, uint8_t skip = 0, byte aw=RGBW_MODE_MANUAL_ONLY, uint16_t clock_kHz=0U, uint8_t maPerLed=LED_MILLIAMPS_DEFAULT, uint16_t maMax=ABL_MILLIAMPS_DEFAULT, uint8_t driver=0, String sometext = "")
+                                                                                                                                                                                                                                                                      ^
+In file included from wled00/wled.h:190,
+                 from wled00/FX_fcn.cpp:12:
+wled00/const.h:598:29: error: operator '==' has no left operand
+   #if ABL_MILLIAMPS_DEFAULT == 0      // disable ABL
+                             ^~
+wled00/const.h:599:31: error: operator '<' has no left operand
+   #elif ABL_MILLIAMPS_DEFAULT < 250   // make sure value is at least 250
+                               ^
+*** [.pio/build/custom_build/lib169/audioreactive/audio_reactive.cpp.o] Error 1
+In file included from wled00/wled.h:198,
+                 from wled00/FX.cpp:13:
+wled00/bus_manager.h:472:262: error: expected primary-expression at end of input
+   BusConfig(uint8_t busType, uint8_t* ppins, uint16_t pstart, uint16_t len = 1, uint8_t pcolorOrder = COL_ORDER_GRB, bool rev = false, uint8_t skip = 0, byte aw=RGBW_MODE_MANUAL_ONLY, uint16_t clock_kHz=0U, uint8_t maPerLed=LED_MILLIAMPS_DEFAULT, uint16_t maMax=ABL_MILLIAMPS_DEFAULT, uint8_t driver=0, String sometext = "")
+                                                                                                                                                                                                                                                                      ^
+*** [.pio/build/custom_build/src/FX_2Dfcn.cpp.o] Error 1
+*** [.pio/build/custom_build/src/FX.cpp.o] Error 1
+In file included from wled00/wled.h:198,
+                 from wled00/FX_fcn.cpp:12:
+wled00/bus_manager.h:472:262: error: expected primary-expression at end of input
+   BusConfig(uint8_t busType, uint8_t* ppins, uint16_t pstart, uint16_t len = 1, uint8_t pcolorOrder = COL_ORDER_GRB, bool rev = false, uint8_t skip = 0, byte aw=RGBW_MODE_MANUAL_ONLY, uint16_t clock_kHz=0U, uint8_t maPerLed=LED_MILLIAMPS_DEFAULT, uint16_t maMax=ABL_MILLIAMPS_DEFAULT, uint8_t driver=0, String sometext = "")
+                                                                                                                                                                                                                                                                      ^
+*** [.pio/build/custom_build/src/FX_fcn.cpp.o] Error 1
+========================== [FAILED] Took 5.83 seconds ==========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:05.827
+==================== 1 failed, 0 succeeded in 00:00:05.827 ====================
+(exit code 1)
+Build failed, trying once more
+$ pio run -e custom_build
+Processing custom_build (board: esp32dev; platform: https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip; framework: arduino)
+--------------------------------------------------------------------------------
+Library Manager: Installing SPI
+Verbose mode can be enabled via `-v, --verbose` option
+*** use existing my_config.h ***
+Installing node packages
+npm ci
+
+added 66 packages, and audited 67 packages in 751ms
+
+14 packages are looking for funding
+  run `npm fund` for details
+
+4 vulnerabilities (3 moderate, 1 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm run build
+
+> wled@16.0.1 build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+Web UI is already built
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (2024.6.0) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 2.0.18+sha.8ba0dc0 
+ - tool-esptoolpy @ 4.7.4 
+ - tool-mklittlefs @ 3.2.0 
+ - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 39 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- AsyncTCP @ 3.4.7
+|-- AnimatedGIF @ 1.4.7
+|-- GifDecoder @ 1.1.0+sha.bc3af18
+|-- esp_dmx @ 3.1.1+sha.47db25d8
+|-- IRremoteESP8266 @ 2.8.2
+|-- NeoPixelBus @ 2.8.4+sha.1d7ff38
+|-- ESPAsyncWebServerWLED @ 2.4.2+sha.39b830c
+|-- AsyncMqttClient @ 0.9.0
+|-- QuickEspNow @ 0.8.1+sha.2985a4a
+|-- audioreactive
+|-- ESPmDNS @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Update @ 2.0.0
+|-- ArduinoOTA @ 2.0.0
+|-- DNSServer @ 2.0.0
+|-- Ethernet @ 2.0.0
+|-- LittleFS @ 2.0.0
+|-- SPI @ 2.0.0
+|-- WiFi @ 2.0.0
+|-- NeoESP32RmtHI
+|-- ESP32 Async UDP @ 2.0.0
+|-- WebServer @ 2.0.0
+Building in release mode
+Compiling .pio/build/custom_build/lib169/audioreactive/audio_reactive.cpp.o
+In file included from wled00/wled.h:190,
+                 from usermods/audioreactive/audio_reactive.cpp:2:
+wled00/const.h:598:29: error: operator '==' has no left operand
+   #if ABL_MILLIAMPS_DEFAULT == 0      // disable ABL
+                             ^~
+wled00/const.h:599:31: error: operator '<' has no left operand
+   #elif ABL_MILLIAMPS_DEFAULT < 250   // make sure value is at least 250
+                               ^
+Compiling .pio/build/custom_build/src/FX.cpp.o
+Compiling .pio/build/custom_build/src/FX_2Dfcn.cpp.o
+Compiling .pio/build/custom_build/src/FX_fcn.cpp.o
+In file included from wled00/wled.h:190,
+                 from wled00/FX_2Dfcn.cpp:10:
+wled00/const.h:598:29: error: operator '==' has no left operand
+   #if ABL_MILLIAMPS_DEFAULT == 0      // disable ABL
+                             ^~
+wled00/const.h:599:31: error: operator '<' has no left operand
+   #elif ABL_MILLIAMPS_DEFAULT < 250   // make sure value is at least 250
+                               ^
+In file included from wled00/wled.h:190,
+                 from wled00/FX_fcn.cpp:12:
+wled00/const.h:598:29: error: operator '==' has no left operand
+   #if ABL_MILLIAMPS_DEFAULT == 0      // disable ABL
+                             ^~
+wled00/const.h:599:31: error: operator '<' has no left operand
+   #elif ABL_MILLIAMPS_DEFAULT < 250   // make sure value is at least 250
+                               ^
+In file included from wled00/wled.h:190,
+                 from wled00/FX.cpp:13:
+wled00/const.h:598:29: error: operator '==' has no left operand
+   #if ABL_MILLIAMPS_DEFAULT == 0      // disable ABL
+                             ^~
+wled00/const.h:599:31: error: operator '<' has no left operand
+   #elif ABL_MILLIAMPS_DEFAULT < 250   // make sure value is at least 250
+                               ^
+In file included from wled00/wled.h:198,
+                 from usermods/audioreactive/audio_reactive.cpp:2:
+wled00/bus_manager.h:472:262: error: expected primary-expression at end of input
+   BusConfig(uint8_t busType, uint8_t* ppins, uint16_t pstart, uint16_t len = 1, uint8_t pcolorOrder = COL_ORDER_GRB, bool rev = false, uint8_t skip = 0, byte aw=RGBW_MODE_MANUAL_ONLY, uint16_t clock_kHz=0U, uint8_t maPerLed=LED_MILLIAMPS_DEFAULT, uint16_t maMax=ABL_MILLIAMPS_DEFAULT, uint8_t driver=0, String sometext = "")
+                                                                                                                                                                                                                                                                      ^
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:14,
+                 from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_types_deprecated.h:63:31: warning: 'adc_digi_pattern_table_t' is deprecated [-Wdeprecated-declarations]
+     adc_digi_pattern_table_t *adc1_pattern;  /*!<Pointer to pattern table for digital controller. The table size defined by `adc1_pattern_len`. */
+                               ^~~~~~~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:14,
+                 from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_types_deprecated.h:39:3: note: declared here
+ } adc_digi_pattern_table_t __attribute__((deprecated));
+   ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:14,
+                 from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_types_deprecated.h:64:31: warning: 'adc_digi_pattern_table_t' is deprecated [-Wdeprecated-declarations]
+     adc_digi_pattern_table_t *adc2_pattern;  /*!<Refer to `adc1_pattern` */
+                               ^~~~~~~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:14,
+                 from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_types_deprecated.h:39:3: note: declared here
+ } adc_digi_pattern_table_t __attribute__((deprecated));
+   ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from usermods/audioreactive/audio_reactive.cpp:164:
+usermods/audioreactive/audio_source.h: In member function 'virtual void I2SAdcSource::initialize(int8_t, int8_t, int8_t, int8_t)':
+usermods/audioreactive/audio_source.h:623:57: warning: 'esp_err_t adc_gpio_init(adc_unit_t, adc_channel_t)' is deprecated [-Wdeprecated-declarations]
+         adc_gpio_init(ADC_UNIT_1, adc_channel_t(channel));
+                                                         ^
+In file included from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:157:11: note: declared here
+ esp_err_t adc_gpio_init(adc_unit_t adc_unit, adc_channel_t channel) __attribute__((deprecated));;
+           ^~~~~~~~~~~~~
+In file included from usermods/audioreactive/audio_reactive.cpp:164:
+usermods/audioreactive/audio_source.h:623:57: warning: 'esp_err_t adc_gpio_init(adc_unit_t, adc_channel_t)' is deprecated [-Wdeprecated-declarations]
+         adc_gpio_init(ADC_UNIT_1, adc_channel_t(channel));
+                                                         ^
+In file included from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:157:11: note: declared here
+ esp_err_t adc_gpio_init(adc_unit_t adc_unit, adc_channel_t channel) __attribute__((deprecated));;
+           ^~~~~~~~~~~~~
+*** [.pio/build/custom_build/lib169/audioreactive/audio_reactive.cpp.o] Error 1
+In file included from wled00/wled.h:198,
+                 from wled00/FX_fcn.cpp:12:
+wled00/bus_manager.h:472:262: error: expected primary-expression at end of input
+   BusConfig(uint8_t busType, uint8_t* ppins, uint16_t pstart, uint16_t len = 1, uint8_t pcolorOrder = COL_ORDER_GRB, bool rev = false, uint8_t skip = 0, byte aw=RGBW_MODE_MANUAL_ONLY, uint16_t clock_kHz=0U, uint8_t maPerLed=LED_MILLIAMPS_DEFAULT, uint16_t maMax=ABL_MILLIAMPS_DEFAULT, uint8_t driver=0, String sometext = "")
+                                                                                                                                                                                                                                                                      ^
+In file included from wled00/wled.h:198,
+                 from wled00/FX_2Dfcn.cpp:10:
+wled00/bus_manager.h:472:262: error: expected primary-expression at end of input
+   BusConfig(uint8_t busType, uint8_t* ppins, uint16_t pstart, uint16_t len = 1, uint8_t pcolorOrder = COL_ORDER_GRB, bool rev = false, uint8_t skip = 0, byte aw=RGBW_MODE_MANUAL_ONLY, uint16_t clock_kHz=0U, uint8_t maPerLed=LED_MILLIAMPS_DEFAULT, uint16_t maMax=ABL_MILLIAMPS_DEFAULT, uint8_t driver=0, String sometext = "")
+                                                                                                                                                                                                                                                                      ^
+In file included from wled00/wled.h:198,
+                 from wled00/FX.cpp:13:
+wled00/bus_manager.h:472:262: error: expected primary-expression at end of input
+   BusConfig(uint8_t busType, uint8_t* ppins, uint16_t pstart, uint16_t len = 1, uint8_t pcolorOrder = COL_ORDER_GRB, bool rev = false, uint8_t skip = 0, byte aw=RGBW_MODE_MANUAL_ONLY, uint16_t clock_kHz=0U, uint8_t maPerLed=LED_MILLIAMPS_DEFAULT, uint16_t maMax=ABL_MILLIAMPS_DEFAULT, uint8_t driver=0, String sometext = "")
+                                                                                                                                                                                                                                                                      ^
+*** [.pio/build/custom_build/src/FX_fcn.cpp.o] Error 1
+*** [.pio/build/custom_build/src/FX_2Dfcn.cpp.o] Error 1
+*** [.pio/build/custom_build/src/FX.cpp.o] Error 1
+========================== [FAILED] Took 5.58 seconds ==========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:05.580
+==================== 1 failed, 0 succeeded in 00:00:05.580 ====================
+(exit code 1)
