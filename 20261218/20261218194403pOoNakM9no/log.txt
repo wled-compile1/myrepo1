@@ -1,0 +1,757 @@
+Build 20261218194403pOoNakM9no: https://github.com/MoonModules/WLED-MM/archive/refs/heads/mdev.zip, base environment nodemcuv2_160, hacks -
+Repo to build:
+https://github.com/MoonModules/WLED-MM/archive/refs/heads/mdev.zip
+Environment to build:
+[env:custom_build]
+extends = env:nodemcuv2_160
+build_flags = ${env:nodemcuv2_160.build_flags} -D ABL_MILLIAMPS_DEFAULT=5000 -D WLED_DISABLE_MQTT -D WLED_DISABLE_ALEXA -D WLED_DISABLE_HUESYNC -D WLED_DISABLE_LOXONE -D WLED_DISABLE_ADALIGHT -D WLED_DISABLE_INFRARED -D WLED_ENABLE_JSONLIVE -D WLED_DISABLE_PIXELFORGE -D WLED_ADD_EEPROM_SUPPORT
+build_unflags = -D USERMOD_AUDIOREACTIVE
+Hacks to apply:
+$ npm install
+
+added 67 packages, and audited 68 packages in 1s
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+3 vulnerabilities (2 moderate, 1 high)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+(exit code 0)
+$ pio run -e custom_build
+********************************************************************************
+If you like PlatformIO, please:
+- star it on GitHub > https://github.com/platformio/platformio-core
+- follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+- try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+********************************************************************************
+
+Processing custom_build (board: nodemcuv2; platform: espressif8266@4.2.1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+Installing node packages
+npm ci
+
+added 67 packages, and audited 68 packages in 699ms
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+3 vulnerabilities (2 moderate, 1 high)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+npm run build
+
+> wled@14.7.3-mdev build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+Web UI is already built
+*** use existing my_config.h ***
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif8266/nodemcuv2.html
+PLATFORM: Espressif 8266 (4.2.1) > NodeMCU 1.0 (ESP-12E Module)
+HARDWARE: ESP8266 160MHz, 80KB RAM, 4MB Flash
+PACKAGES: 
+ - framework-arduinoespressif8266 @ 3.30102.0 (3.1.2) 
+ - tool-esptool @ 2.50400.0 (5.4.0) 
+ - tool-esptoolpy @ 2.41100.260830 (4.11.0) 
+ - toolchain-xtensa @ 2.100300.220621 (10.3.0)
+Converting wled00.ino
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 46 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- ESPAsyncTCP @ 1.2.2
+|-- ESPAsyncUDP @ 0.0.0-alpha+sha.697c75a025
+|-- NeoPixelBus @ 2.7.5
+|-- FastLED @ 3.6.0
+|-- IRremoteESP8266 @ 2.8.2
+|-- ESPAsyncWebServerWLED @ 2.2.1+sha.6d2540d
+|-- wled-audioreactive @ 0.0.0+sha.a4338f2
+|-- arduinoFFT @ 1.9.2+sha.56c867c
+|-- Wire @ 1.0
+|-- SD @ 2.0.0
+|-- SPI @ 1.0
+|-- Hash @ 1.0
+|-- EEPROM @ 1.0
+|-- ArduinoOTA @ 1.0
+|-- DNSServer @ 1.1.1
+|-- ESP8266WiFi @ 1.0
+|-- ESP8266mDNS @ 1.2
+|-- LittleFS @ 0.1.0
+|-- ESP8266WebServer @ 1.0
+Building in release mode
+Compiling .pio/build/custom_build/lib882/FastLED/FastLED.cpp.o
+Compiling .pio/build/custom_build/lib882/FastLED/bitswap.cpp.o
+Compiling .pio/build/custom_build/lib882/FastLED/colorpalettes.cpp.o
+Compiling .pio/build/custom_build/lib882/FastLED/colorutils.cpp.o
+Compiling .pio/build/custom_build/lib882/FastLED/hsv2rgb.cpp.o
+Compiling .pio/build/custom_build/lib882/FastLED/lib8tion.cpp.o
+Compiling .pio/build/custom_build/lib882/FastLED/noise.cpp.o
+Compiling .pio/build/custom_build/lib882/FastLED/platforms.cpp.o
+Compiling .pio/build/custom_build/lib882/FastLED/platforms/esp/32/clockless_rmt_esp32.cpp.o
+Compiling .pio/build/custom_build/lib882/FastLED/power_mgt.cpp.o
+Compiling .pio/build/custom_build/lib882/FastLED/wiring.cpp.o
+Compiling .pio/build/custom_build/src/FX.cpp.o
+Compiling .pio/build/custom_build/src/FX_2Dfcn.cpp.o
+Compiling .pio/build/custom_build/src/FX_fcn.cpp.o
+Compiling .pio/build/custom_build/src/FXparticleSystem.cpp.o
+wled00/FX.cpp: In function 'uint16_t mode_android()':
+wled00/FX.cpp:883:27: warning: comparison of integer expressions of different signedness: 'int' and 'uint32_t' {aka 'unsigned int'} [-Wsign-compare]
+  883 |     if ((start < end && i >= start && i < end) || (start >= end && (i >= start || i < end)))
+      |                         ~~^~~~~~~~
+wled00/FX.cpp:883:41: warning: comparison of integer expressions of different signedness: 'int' and 'uint32_t' {aka 'unsigned int'} [-Wsign-compare]
+  883 |     if ((start < end && i >= start && i < end) || (start >= end && (i >= start || i < end)))
+      |                                       ~~^~~~~
+wled00/FX.cpp:883:71: warning: comparison of integer expressions of different signedness: 'int' and 'uint32_t' {aka 'unsigned int'} [-Wsign-compare]
+  883 |     if ((start < end && i >= start && i < end) || (start >= end && (i >= start || i < end)))
+      |                                                                     ~~^~~~~~~~
+wled00/FX.cpp:883:85: warning: comparison of integer expressions of different signedness: 'int' and 'uint32_t' {aka 'unsigned int'} [-Wsign-compare]
+  883 |     if ((start < end && i >= start && i < end) || (start >= end && (i >= start || i < end)))
+      |                                                                                   ~~^~~~~
+wled00/FX.cpp: In function 'uint16_t mode_meteor_core(bool)':
+wled00/FX.cpp:2580:21: warning: comparison of integer expressions of different signedness: 'int' and 'const unsigned int' [-Wsign-compare]
+ 2580 |   for (int j = 0; j < meteorSize; j++) {
+      |                   ~~^~~~~~~~~~~~
+wled00/FX.cpp: In function 'uint16_t spots_base(uint16_t)':
+wled00/FX.cpp:3018:26: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'int' [-Wsign-compare]
+ 3018 |   for (unsigned z = 0; z < zones; z++)
+      |                        ~~^~~~~~~
+wled00/FX.cpp:3021:23: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 3021 |     for (int i = 0; i < zoneLen; i++)
+      |                     ~~^~~~~~~~~
+wled00/FX.cpp: In function 'uint16_t mode_exploding_fireworks()':
+wled00/FX.cpp:3787:25: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 3787 |       for (int i = 1; i < nSparks; i++) {
+      |                       ~~^~~~~~~~~
+wled00/FX.cpp:3806:25: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 3806 |       for (int i = 1; i < nSparks; i++) {
+      |                       ~~^~~~~~~~~
+wled00/FX.cpp: In member function 'void GameOfLifeGrid::getNeighborIndexes(unsigned int*, unsigned int, unsigned int, unsigned int, bool) const':
+wled00/FX.cpp:5575:35: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'int' [-Wsign-compare]
+ 5575 |       bool edgeCell = x == 0 || x == cols-1 || y == 0 || y == rows-1;
+      |                                 ~~^~~~~~~~~
+wled00/FX.cpp:5575:60: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'int' [-Wsign-compare]
+ 5575 |       bool edgeCell = x == 0 || x == cols-1 || y == 0 || y == rows-1;
+      |                                                          ~~^~~~~~~~~
+wled00/FX.cpp: In member function 'void GameOfLifeGrid::recalculateEdgeNeighbors(bool) const':
+wled00/FX.cpp:5605:30: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'const int' [-Wsign-compare]
+ 5605 |       for (unsigned y = 0; y < rows; ++y) for (unsigned x = 0; x < cols; ++x, ++cIndex) {
+      |                            ~~^~~~~~
+wled00/FX.cpp:5605:66: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'const int' [-Wsign-compare]
+ 5605 |       for (unsigned y = 0; y < rows; ++y) for (unsigned x = 0; x < cols; ++x, ++cIndex) {
+      |                                                                ~~^~~~~~
+wled00/FX.cpp:5607:25: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'int' [-Wsign-compare]
+ 5607 |         if (x == 0 || x == cols - 1 || y == 0 || y == rows - 1) {
+      |                       ~~^~~~~~~~~~~
+wled00/FX.cpp:5607:52: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'int' [-Wsign-compare]
+ 5607 |         if (x == 0 || x == cols - 1 || y == 0 || y == rows - 1) {
+      |                                                  ~~^~~~~~~~~~~
+wled00/FX.cpp: In function 'uint16_t mode_2Dgameoflife()':
+wled00/FX.cpp:5703:80: warning: comparison of integer expressions of different signedness: 'uint32_t' {aka 'unsigned int'} and 'long int' [-Wsign-compare]
+ 5703 |   if (palChanged || paused || (SEGMENT.speed != 255 && strip.now - SEGENV.step < 1000 / map2(SEGMENT.speed,0,254,1,60))) { //(1 - 60) updates/sec 255 is uncapped
+      |                                                        ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+wled00/FX.cpp:5741:26: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'int' [-Wsign-compare]
+ 5741 |   for (unsigned i = 0; i < maxIndex; ++i) {
+      |                        ~~^~~~~~~~~~
+wled00/FX.cpp: In function 'uint16_t mode_2DHiphotic()':
+wled00/FX.cpp:5964:21: warning: comparison of integer expressions of different signedness: 'int' and 'const uint_fast16_t' {aka 'const unsigned int'} [-Wsign-compare]
+ 5964 |   for (int x = 0; x < cols; x++) {
+      |                   ~~^~~~~~
+wled00/FX.cpp:5965:23: warning: comparison of integer expressions of different signedness: 'int' and 'const uint_fast16_t' {aka 'const unsigned int'} [-Wsign-compare]
+ 5965 |     for (int y = 0; y < rows; y++) {
+      |                     ~~^~~~~~
+wled00/FX.cpp: In function 'uint16_t mode_2Ddistortionwaves()':
+wled00/FX.cpp:8758:21: warning: comparison of integer expressions of different signedness: 'int' and 'const uint_fast16_t' {aka 'const unsigned int'} [-Wsign-compare]
+ 8758 |   for (int x = 0; x < cols; x++) {
+      |                   ~~^~~~~~
+wled00/FX.cpp:8762:23: warning: comparison of integer expressions of different signedness: 'int' and 'const uint_fast16_t' {aka 'const unsigned int'} [-Wsign-compare]
+ 8762 |     for (int y = 0; y < rows; y++) {
+      |                     ~~^~~~~~
+wled00/FX.cpp: In function 'uint16_t mode_2Dsoap()':
+wled00/FX.cpp:8903:21: warning: comparison of integer expressions of different signedness: 'int' and 'const uint_fast16_t' {aka 'const unsigned int'} [-Wsign-compare]
+ 8903 |   for (int i = 0; i < cols; i++) {
+      |                   ~~^~~~~~
+wled00/FX.cpp:8905:23: warning: comparison of integer expressions of different signedness: 'int' and 'const uint_fast16_t' {aka 'const unsigned int'} [-Wsign-compare]
+ 8905 |     for (int j = 0; j < rows; j++) {
+      |                     ~~^~~~~~
+wled00/FX.cpp:8915:23: warning: comparison of integer expressions of different signedness: 'int' and 'const uint_fast16_t' {aka 'const unsigned int'} [-Wsign-compare]
+ 8915 |     for (int i = 0; i < cols; i++) {
+      |                     ~~^~~~~~
+wled00/FX.cpp:8916:25: warning: comparison of integer expressions of different signedness: 'int' and 'const uint_fast16_t' {aka 'const unsigned int'} [-Wsign-compare]
+ 8916 |       for (int j = 0; j < rows; j++) {
+      |                       ~~^~~~~~
+wled00/FX.cpp:8926:21: warning: comparison of integer expressions of different signedness: 'int' and 'const uint_fast16_t' {aka 'const unsigned int'} [-Wsign-compare]
+ 8926 |   for (int i = 0; i < cols; i++) {
+      |                   ~~^~~~~~
+wled00/FX.cpp:8927:23: warning: comparison of integer expressions of different signedness: 'int' and 'const uint_fast16_t' {aka 'const unsigned int'} [-Wsign-compare]
+ 8927 |     for (int j = 0; j < rows; j++) {
+      |                     ~~^~~~~~
+wled00/FX.cpp: In function 'uint16_t mode_GEQLASER()':
+wled00/FX.cpp:9105:18: warning: comparison of integer expressions of different signedness: 'int' and 'uint_fast8_t' {aka 'unsigned int'} [-Wsign-compare]
+ 9105 |   for (int i=0; i<=split; i++) { // paint right vertical faces and top - LEFT to RIGHT
+      |                 ~^~~~~~~
+wled00/FX.cpp:9120:39: warning: comparison of integer expressions of different signedness: 'uint_fast8_t' {aka 'unsigned int'} and 'int' [-Wsign-compare]
+ 9120 |           for (uint_fast8_t x=linex; x<=pPos;x++) {
+      |                                      ~^~~~~~
+wled00/FX.cpp:9121:48: warning: comparison of integer expressions of different signedness: 'uint_fast8_t' {aka 'unsigned int'} and 'int' [-Wsign-compare]
+ 9121 |             bool doSoft = SEGMENT.check2 && ((x==linex) || (x==pPos)); // only first and last line need AA
+      |                                               ~^~~~~~~
+wled00/FX.cpp:9121:62: warning: comparison of integer expressions of different signedness: 'uint_fast8_t' {aka 'unsigned int'} and 'int' [-Wsign-compare]
+ 9121 |             bool doSoft = SEGMENT.check2 && ((x==linex) || (x==pPos)); // only first and last line need AA
+      |                                                             ~^~~~~~
+wled00/FX.cpp:9130:32: warning: comparison of integer expressions of different signedness: 'int' and 'uint_fast8_t' {aka 'unsigned int'} [-Wsign-compare]
+ 9130 |   for (int i=(NUM_BANDS - 1); i>split; i--) { // paint left vertical faces and top - RIGHT to LEFT
+      |                               ~^~~~~~
+wled00/FX.cpp:9145:39: warning: comparison of integer expressions of different signedness: 'uint_fast8_t' {aka 'unsigned int'} and 'int' [-Wsign-compare]
+ 9145 |           for (uint_fast8_t x=linex; x<=pPos;x++) {
+      |                                      ~^~~~~~
+wled00/FX.cpp:9146:48: warning: comparison of integer expressions of different signedness: 'uint_fast8_t' {aka 'unsigned int'} and 'int' [-Wsign-compare]
+ 9146 |             bool doSoft = SEGMENT.check2 && ((x==linex) || (x==pPos)); // only first and last line need AA
+      |                                               ~^~~~~~~
+wled00/FX.cpp:9146:62: warning: comparison of integer expressions of different signedness: 'uint_fast8_t' {aka 'unsigned int'} and 'int' [-Wsign-compare]
+ 9146 |             bool doSoft = SEGMENT.check2 && ((x==linex) || (x==pPos)); // only first and last line need AA
+      |                                                             ~^~~~~~
+wled00/FX.cpp:9165:37: warning: comparison of integer expressions of different signedness: 'uint_fast8_t' {aka 'unsigned int'} and 'int' [-Wsign-compare]
+ 9165 |         for (uint_fast8_t x=linex; x<=pPos;x++) {
+      |                                    ~^~~~~~
+wled00/FX.cpp:9166:46: warning: comparison of integer expressions of different signedness: 'uint_fast8_t' {aka 'unsigned int'} and 'int' [-Wsign-compare]
+ 9166 |           bool doSoft = SEGMENT.check2 && ((x==linex) || (x==pPos)); // only first and last line need AA
+      |                                             ~^~~~~~~
+wled00/FX.cpp:9166:60: warning: comparison of integer expressions of different signedness: 'uint_fast8_t' {aka 'unsigned int'} and 'int' [-Wsign-compare]
+ 9166 |           bool doSoft = SEGMENT.check2 && ((x==linex) || (x==pPos)); // only first and last line need AA
+      |                                                           ~^~~~~~
+wled00/FX.cpp:9174:35: warning: comparison of integer expressions of different signedness: 'uint_fast8_t' {aka 'unsigned int'} and 'int' [-Wsign-compare]
+ 9174 |       for (uint_fast8_t x=linex; x<pPos1;x++) {
+      |                                  ~^~~~~~
+In file included from wled00/wled.h:228,
+                 from wled00/FX_2Dfcn.cpp:5:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+In file included from wled00/wled.h:228,
+                 from wled00/FX_fcn.cpp:7:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+In file included from wled00/wled.h:228,
+                 from wled00/FXparticleSystem.h:18,
+                 from wled00/FXparticleSystem.cpp:16:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/alexa.cpp.o
+Compiling .pio/build/custom_build/src/bus_manager.cpp.o
+Compiling .pio/build/custom_build/src/button.cpp.o
+wled00/alexa.cpp:142:18: note: '#pragma message: Alexa interface disabled'
+  142 |  #pragma message "Alexa interface disabled"
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from wled00/wled.h:228,
+                 from wled00/alexa.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/cfg.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/bus_manager.cpp:81:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+In file included from wled00/wled.h:228,
+                 from wled00/button.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/colors.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/cfg.cpp:4:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/dmx_input.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/colors.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/dmx_output.cpp.o
+Compiling .pio/build/custom_build/src/e131.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/dmx_input.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/file.cpp.o
+Compiling .pio/build/custom_build/src/hue.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/dmx_output.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/image_loader.cpp.o
+wled00/hue.cpp:222:17: note: '#pragma message: Philips HUE bridge interface disabled'
+  222 | #pragma message "Philips HUE bridge interface disabled"
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from wled00/wled.h:228,
+                 from wled00/e131.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+In file included from wled00/wled.h:228,
+                 from wled00/hue.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/improv.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/file.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/ir.cpp.o
+Compiling .pio/build/custom_build/src/json.cpp.o
+wled00/json.cpp:1655:2: warning: #warning "JSON Live enabled" [-Wcpp]
+ 1655 | #warning "JSON Live enabled"
+      |  ^~~~~~~
+In file included from wled00/wled.h:228,
+                 from wled00/image_loader.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/led.cpp.o
+wled00/improv.cpp: In function 'void parseWiFiCommand(char*)':
+wled00/improv.cpp:265:11: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'int' [-Wsign-compare]
+  265 |   if (len > ssidLen +1) {
+      |       ~~~~^~~~~~~~~~~~
+wled00/ir.cpp:10:17: note: '#pragma message: IR remote support disabled'
+   10 | #pragma message "IR remote support disabled"
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from wled00/wled.h:228,
+                 from wled00/improv.cpp:1:
+wled00/fcn_declare.h: At global scope:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+In file included from wled00/wled.h:228,
+                 from wled00/ir.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/lx_parser.cpp.o
+Compiling .pio/build/custom_build/src/mqtt.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/json.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+In file included from wled00/wled.h:228,
+                 from wled00/led.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/net_debug.cpp.o
+wled00/lx_parser.cpp:72:17: note: '#pragma message: Loxone support disabled'
+   72 | #pragma message "Loxone support disabled"
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~
+wled00/mqtt.cpp:211:17: note: '#pragma message: MQTT disabled'
+  211 | #pragma message "MQTT disabled"
+      |                 ^~~~~~~~~~~~~~~
+In file included from wled00/wled.h:228,
+                 from wled00/lx_parser.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+In file included from wled00/wled.h:228,
+                 from wled00/mqtt.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/network.cpp.o
+Compiling .pio/build/custom_build/src/ntp.cpp.o
+Compiling .pio/build/custom_build/src/ota_update.cpp.o
+wled00/net_debug.cpp:30:17: note: '#pragma message: Net debug disabled'
+   30 | #pragma message "Net debug disabled"
+      |                 ^~~~~~~~~~~~~~~~~~~~
+In file included from wled00/wled.h:228,
+                 from wled00/net_debug.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/overlay.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/network.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/p4_mul16x16.S.o
+Compiling .pio/build/custom_build/src/pin_manager.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/ntp.cpp:2:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/playlist.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/ota_update.cpp:2:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/presets.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/overlay.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/remote.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/pin_manager.cpp:2:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/set.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/playlist.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/presets.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+wled00/remote.cpp:31:17: note: '#pragma message: ESP-NOW remote driver enabled'
+   31 | #pragma message "ESP-NOW remote driver enabled"
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from wled00/wled.h:228,
+                 from wled00/remote.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/ConnAckPacket.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/PingRespPacket.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/PubAckPacket.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/PubCompPacket.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/set.cpp:4:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/PubRecPacket.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/PubRelPacket.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/PublishPacket.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/SubAckPacket.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/UnsubAckPacket.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/dmx/ESPDMX.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/dmx/SparkFunDMX.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/e131/ESPAsyncE131.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/espalexa/EspalexaDevice.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/network/Network.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/time/DS1307RTC.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/time/DateStrings.cpp.o
+In file included from /home/runner/.platformio/packages/toolchain-xtensa/xtensa-lx106-elf/include/string.h:175,
+                 from wled00/src/dependencies/time/DateStrings.cpp:26:
+wled00/src/dependencies/time/DateStrings.cpp: In function 'char* monthStr(uint8_t)':
+wled00/src/dependencies/time/DateStrings.cpp:76:22: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+   76 |     strcpy_P(buffer, (PGM_P)pgm_read_word(&(monthNames_P[month])));
+      |                      ^
+wled00/src/dependencies/time/DateStrings.cpp: In function 'char* dayStr(uint8_t)':
+wled00/src/dependencies/time/DateStrings.cpp:90:21: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+   90 |    strcpy_P(buffer, (PGM_P)pgm_read_word(&(dayNames_P[day])));
+      |                     ^
+Compiling .pio/build/custom_build/src/src/dependencies/time/Time.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/timezone/Timezone.cpp.o
+Compiling .pio/build/custom_build/src/src/font/codepage437.cpp.o
+Compiling .pio/build/custom_build/src/src/font/unicodetool.cpp.o
+Compiling .pio/build/custom_build/src/udp.cpp.o
+Compiling .pio/build/custom_build/src/um_manager.cpp.o
+Compiling .pio/build/custom_build/src/usermod.cpp.o
+Compiling .pio/build/custom_build/src/usermods_list.cpp.o
+wled00/udp.cpp: In function 'void setRealtimePixel(uint16_t, byte, byte, byte, byte)':
+wled00/udp.cpp:704:21: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'int' [-Wsign-compare]
+  704 |   if (unsigned(pix) < theStripLength) { // WLEDMM use cached length
+      |       ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+wled00/udp.cpp:713:42: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'int' [-Wsign-compare]
+  713 |       if ((theMainSeg) && (unsigned(pix) < theMainSegLength)) theMainSeg->setPixelColor(pix, r, g, b, w); // WLEDMM used cached main segment
+      |                            ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+In file included from wled00/wled.h:228,
+                 from wled00/udp.cpp:1:
+wled00/fcn_declare.h: At global scope:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+In file included from wled00/wled.h:228,
+                 from wled00/um_manager.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+In file included from wled00/wled.h:228,
+                 from wled00/usermod.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/util.cpp.o
+Compiling .pio/build/custom_build/src/wled.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/usermods_list.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/wled00.ino.cpp.o
+wled00/wled.cpp:8:2: warning: #warning WLED-MM is licensed under the EUPL-1.2. By installing WLED MM you implicitly accept the terms! [-Wcpp]
+    8 | #warning WLED-MM is licensed under the EUPL-1.2. By installing WLED MM you implicitly accept the terms!
+      |  ^~~~~~~
+Compiling .pio/build/custom_build/src/wled_eeprom.cpp.o
+wled00/wled.cpp: In member function 'void WLED::setup()':
+wled00/wled.cpp:867:3: error: 'else' without a previous 'if'
+  867 |   else deEEP();
+      |   ^~~~
+In file included from wled00/wled.h:228,
+                 from wled00/util.cpp:1:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+In file included from wled00/wled.h:228,
+                 from /home/runner/work/myrepo1/myrepo1/src/WLED-MM-mdev/wled00/wled00.ino:64:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/wled_math.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/wled.cpp:2:
+wled00/fcn_declare.h: At global scope:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+wled00/wled_eeprom.cpp: In function 'void loadSettingsFromEEPROM()':
+wled00/wled_eeprom.cpp:241:32: error: 'mqttServer' was not declared in this scope; did you mean 'initServer'?
+  241 |     readStringFromEEPROM(2300, mqttServer, 32);
+      |                                ^~~~~~~~~~
+      |                                initServer
+wled00/wled_eeprom.cpp:242:32: error: 'mqttDeviceTopic' was not declared in this scope
+  242 |     readStringFromEEPROM(2333, mqttDeviceTopic, 32);
+      |                                ^~~~~~~~~~~~~~~
+wled00/wled_eeprom.cpp:243:32: error: 'mqttGroupTopic' was not declared in this scope
+  243 |     readStringFromEEPROM(2366, mqttGroupTopic, 32);
+      |                                ^~~~~~~~~~~~~~
+wled00/wled_eeprom.cpp:260:32: error: 'mqttUser' was not declared in this scope
+  260 |     readStringFromEEPROM(2399, mqttUser, 40);
+      |                                ^~~~~~~~
+*** [.pio/build/custom_build/src/wled.cpp.o] Error 1
+wled00/wled_eeprom.cpp:261:32: error: 'mqttPass' was not declared in this scope
+  261 |     readStringFromEEPROM(2440, mqttPass, 40);
+      |                                ^~~~~~~~
+wled00/wled_eeprom.cpp:262:32: error: 'mqttClientID' was not declared in this scope
+  262 |     readStringFromEEPROM(2481, mqttClientID, 40);
+      |                                ^~~~~~~~~~~~
+wled00/wled_eeprom.cpp:263:5: error: 'mqttPort' was not declared in this scope
+  263 |     mqttPort = EEPROM.read(2522) + ((EEPROM.read(2523) << 8) & 0xFF00);
+      |     ^~~~~~~~
+wled00/wled_eeprom.cpp:280:5: error: 'mqttEnabled' was not declared in this scope; did you mean 'aOtaEnabled'?
+  280 |     mqttEnabled = EEPROM.read(2299);
+      |     ^~~~~~~~~~~
+      |     aOtaEnabled
+wled00/wled_eeprom.cpp:283:5: error: 'mqttEnabled' was not declared in this scope; did you mean 'aOtaEnabled'?
+  283 |     mqttEnabled = true;
+      |     ^~~~~~~~~~~
+      |     aOtaEnabled
+wled00/wled_eeprom.cpp: In function 'void deEEP()':
+wled00/wled_eeprom.cpp:418:50: warning: 'void* memcpy(void*, const void*, size_t)' writing to an object of type 'struct Segment' with no trivial copy-assignment; use copy-assignment or copy-initialization instead [-Wclass-memaccess]
+  418 |         memcpy(seg, EEPROM.getDataPtr() +i+2, 240);
+      |                                                  ^
+In file included from wled00/fcn_declare.h:155,
+                 from wled00/wled.h:228,
+                 from wled00/wled_eeprom.cpp:3:
+wled00/FX.h:417:16: note: 'struct Segment' declared here
+  417 | typedef struct Segment {
+      |                ^~~~~~~
+In file included from wled00/wled.h:228,
+                 from wled00/wled_eeprom.cpp:3:
+wled00/fcn_declare.h: At global scope:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+*** [.pio/build/custom_build/src/wled_eeprom.cpp.o] Error 1
+========================= [FAILED] Took 32.73 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:32.727
+==================== 1 failed, 0 succeeded in 00:00:32.727 ====================
+(exit code 1)
+Build failed, trying once more
+$ pio run -e custom_build
+Processing custom_build (board: nodemcuv2; platform: espressif8266@4.2.1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+Installing node packages
+npm ci
+
+added 67 packages, and audited 68 packages in 715ms
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+3 vulnerabilities (2 moderate, 1 high)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+npm run build
+
+> wled@14.7.3-mdev build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+Web UI is already built
+*** use existing my_config.h ***
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif8266/nodemcuv2.html
+PLATFORM: Espressif 8266 (4.2.1) > NodeMCU 1.0 (ESP-12E Module)
+HARDWARE: ESP8266 160MHz, 80KB RAM, 4MB Flash
+PACKAGES: 
+ - framework-arduinoespressif8266 @ 3.30102.0 (3.1.2) 
+ - tool-esptool @ 2.50400.0 (5.4.0) 
+ - tool-esptoolpy @ 2.41100.260830 (4.11.0) 
+ - toolchain-xtensa @ 2.100300.220621 (10.3.0)
+Converting wled00.ino
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 46 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- ESPAsyncTCP @ 1.2.2
+|-- ESPAsyncUDP @ 0.0.0-alpha+sha.697c75a025
+|-- NeoPixelBus @ 2.7.5
+|-- FastLED @ 3.6.0
+|-- IRremoteESP8266 @ 2.8.2
+|-- ESPAsyncWebServerWLED @ 2.2.1+sha.6d2540d
+|-- wled-audioreactive @ 0.0.0+sha.a4338f2
+|-- arduinoFFT @ 1.9.2+sha.56c867c
+|-- Wire @ 1.0
+|-- SD @ 2.0.0
+|-- SPI @ 1.0
+|-- Hash @ 1.0
+|-- EEPROM @ 1.0
+|-- ArduinoOTA @ 1.0
+|-- DNSServer @ 1.1.1
+|-- ESP8266WiFi @ 1.0
+|-- ESP8266mDNS @ 1.2
+|-- LittleFS @ 0.1.0
+|-- ESP8266WebServer @ 1.0
+Building in release mode
+Compiling .pio/build/custom_build/src/wled.cpp.o
+Compiling .pio/build/custom_build/src/wled00.ino.cpp.o
+Compiling .pio/build/custom_build/src/wled_eeprom.cpp.o
+Compiling .pio/build/custom_build/src/wled_metadata.cpp.o
+wled00/wled.cpp:8:2: warning: #warning WLED-MM is licensed under the EUPL-1.2. By installing WLED MM you implicitly accept the terms! [-Wcpp]
+    8 | #warning WLED-MM is licensed under the EUPL-1.2. By installing WLED MM you implicitly accept the terms!
+      |  ^~~~~~~
+wled00/wled.cpp: In member function 'void WLED::setup()':
+wled00/wled.cpp:867:3: error: 'else' without a previous 'if'
+  867 |   else deEEP();
+      |   ^~~~
+wled00/wled_eeprom.cpp: In function 'void loadSettingsFromEEPROM()':
+wled00/wled_eeprom.cpp:241:32: error: 'mqttServer' was not declared in this scope; did you mean 'initServer'?
+  241 |     readStringFromEEPROM(2300, mqttServer, 32);
+      |                                ^~~~~~~~~~
+      |                                initServer
+wled00/wled_eeprom.cpp:242:32: error: 'mqttDeviceTopic' was not declared in this scope
+  242 |     readStringFromEEPROM(2333, mqttDeviceTopic, 32);
+      |                                ^~~~~~~~~~~~~~~
+wled00/wled_eeprom.cpp:243:32: error: 'mqttGroupTopic' was not declared in this scope
+  243 |     readStringFromEEPROM(2366, mqttGroupTopic, 32);
+      |                                ^~~~~~~~~~~~~~
+wled00/wled_eeprom.cpp:260:32: error: 'mqttUser' was not declared in this scope
+  260 |     readStringFromEEPROM(2399, mqttUser, 40);
+      |                                ^~~~~~~~
+wled00/wled_eeprom.cpp:261:32: error: 'mqttPass' was not declared in this scope
+  261 |     readStringFromEEPROM(2440, mqttPass, 40);
+      |                                ^~~~~~~~
+wled00/wled_eeprom.cpp:262:32: error: 'mqttClientID' was not declared in this scope
+  262 |     readStringFromEEPROM(2481, mqttClientID, 40);
+      |                                ^~~~~~~~~~~~
+wled00/wled_eeprom.cpp:263:5: error: 'mqttPort' was not declared in this scope
+  263 |     mqttPort = EEPROM.read(2522) + ((EEPROM.read(2523) << 8) & 0xFF00);
+      |     ^~~~~~~~
+wled00/wled_eeprom.cpp:280:5: error: 'mqttEnabled' was not declared in this scope; did you mean 'aOtaEnabled'?
+  280 |     mqttEnabled = EEPROM.read(2299);
+      |     ^~~~~~~~~~~
+      |     aOtaEnabled
+wled00/wled_eeprom.cpp:283:5: error: 'mqttEnabled' was not declared in this scope; did you mean 'aOtaEnabled'?
+  283 |     mqttEnabled = true;
+      |     ^~~~~~~~~~~
+      |     aOtaEnabled
+wled00/wled_eeprom.cpp: In function 'void deEEP()':
+wled00/wled_eeprom.cpp:418:50: warning: 'void* memcpy(void*, const void*, size_t)' writing to an object of type 'struct Segment' with no trivial copy-assignment; use copy-assignment or copy-initialization instead [-Wclass-memaccess]
+  418 |         memcpy(seg, EEPROM.getDataPtr() +i+2, 240);
+      |                                                  ^
+In file included from wled00/fcn_declare.h:155,
+                 from wled00/wled.h:228,
+                 from wled00/wled_eeprom.cpp:3:
+wled00/FX.h:417:16: note: 'struct Segment' declared here
+  417 | typedef struct Segment {
+      |                ^~~~~~~
+In file included from wled00/wled.h:228,
+                 from /home/runner/work/myrepo1/myrepo1/src/WLED-MM-mdev/wled00/wled00.ino:64:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+Compiling .pio/build/custom_build/src/wled_serial.cpp.o
+In file included from wled00/wled.h:228,
+                 from wled00/wled.cpp:2:
+wled00/fcn_declare.h: At global scope:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+*** [.pio/build/custom_build/src/wled.cpp.o] Error 1
+In file included from wled00/wled.h:228,
+                 from wled00/wled_metadata.cpp:2:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+In file included from wled00/wled.h:228,
+                 from wled00/wled_eeprom.cpp:3:
+wled00/fcn_declare.h: At global scope:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+*** [.pio/build/custom_build/src/wled_eeprom.cpp.o] Error 1
+wled00/wled_serial.cpp: In function 'void handleSerial()':
+wled00/wled_serial.cpp:283:21: note: '#pragma message: Serial protocols (AdaLight, Serial JSON, Serial LED driver, improv) disabled'
+  283 |     #pragma message "Serial protocols (AdaLight, Serial JSON, Serial LED driver, improv) disabled"
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from wled00/wled.h:228,
+                 from wled00/wled_serial.cpp:1:
+wled00/fcn_declare.h: At global scope:
+wled00/fcn_declare.h:562:14: warning: 'float mapf(float, float, float, float, float)' defined but not used [-Wunused-function]
+  562 | static float mapf(float x, float in_min, float in_max, float out_min, float out_max){
+      |              ^~~~
+========================== [FAILED] Took 6.80 seconds ==========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:06.803
+==================== 1 failed, 0 succeeded in 00:00:06.803 ====================
+(exit code 1)
