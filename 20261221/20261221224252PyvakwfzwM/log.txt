@@ -1,0 +1,86 @@
+Build 20261221224252PyvakwfzwM: https://github.com/wled/WLED/archive/refs/heads/main.zip, base environment esp32s3dev_16MB_opi_hub75, hacks -
+Repo to build:
+https://github.com/wled/WLED/archive/refs/heads/main.zip
+Environment to build:
+[env:custom_build]
+extends = env:esp32s3dev_16MB_opi_hub75
+build_flags = ${env:esp32s3dev_16MB_opi_hub75.build_flags} -D WLED_ENABLE_HUB75MATRIX -D SEENGREAT_V2_S3_PINOUT -D WLED_HUB75_EXTRA_BUFFER
+custom_usermods = usermod_v2_animartrix user_fx PS_Comet TetrisAI_v2
+Hacks to apply:
+$ npm install
+
+added 68 packages, and audited 69 packages in 859ms
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+3 moderate severity vulnerabilities
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+(exit code 0)
+pio project metadata failed:
+r/.platformio/platforms/espressif32/builder/main.py", line 1712:
+    target_elf = env.BuildProgram()
+  File "/home/runner/.platformio/packages/tool-scons/scons-local-4.11.1/SCons/Util/envs.py", line 302:
+    return self.method(*nargs, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/builder/tools/piobuild.py", line 63:
+    env.ProcessProjectDeps()
+  File "/home/runner/.platformio/packages/tool-scons/scons-local-4.11.1/SCons/Util/envs.py", line 302:
+    return self.method(*nargs, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/builder/tools/piobuild.py", line 153:
+    plb = env.ConfigureProjectLibBuilder()
+  File "/home/runner/.platformio/packages/tool-scons/scons-local-4.11.1/SCons/Util/envs.py", line 302:
+    return self.method(*nargs, **kwargs)
+  File "/home/runner/work/myrepo1/myrepo1/src/WLED-main/pio-scripts/load_usermods.py", line 162:
+    result = old_ConfigureProjectLibBuilder.clone(xenv)()
+  File "/home/runner/.platformio/packages/tool-scons/scons-local-4.11.1/SCons/Util/envs.py", line 302:
+    return self.method(*nargs, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/builder/tools/piolib.py", line 1204:
+    project.install_dependencies()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/builder/tools/piolib.py", line 1005:
+    lm.install(spec)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/package/manager/_install.py", line 47:
+    pkg = self._install(spec, skip_dependencies=skip_dependencies, force=force)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/package/manager/_install.py", line 97:
+    pkg = self.install_from_uri(spec.uri, spec)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/package/manager/_install.py", line 176:
+    return self.install_symlink(spec)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/package/manager/_symlink.py", line 61:
+    return self.get_symlinked_package(link_path)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/package/manager/_symlink.py", line 45:
+    pkg.metadata = self.build_metadata(pkg.path, spec)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/package/manager/base.py", line 201:
+    manifest = self.load_manifest(pkg_dir)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/package/manager/base.py", line 194:
+    raise MissingPackageManifestError(", ".join(self.manifest_names))
+========================= [FAILED] Took 75.82 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:01:15.820
+==================== 1 failed, 0 succeeded in 00:01:15.820 ====================
+
+$ pio run -e custom_build
+********************************************************************************
+If you like PlatformIO, please:
+- star it on GitHub > https://github.com/platformio/platformio-core
+- follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+- try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+********************************************************************************
+
+Processing custom_build (board: lilygo-t7-s3; platform: https://github.com/tasmota/platform-espressif32/releases/download/2026.05.50/platform-espressif32.zip; framework: arduino)
+--------------------------------------------------------------------------------
+MissingPackageManifestError: Could not find one of 'library.json, library.properties, module.json' manifest files in the package
+(exit code 1)
+Build failed, trying once more
+$ pio run -e custom_build
+Processing custom_build (board: lilygo-t7-s3; platform: https://github.com/tasmota/platform-espressif32/releases/download/2026.05.50/platform-espressif32.zip; framework: arduino)
+--------------------------------------------------------------------------------
+MissingPackageManifestError: Could not find one of 'library.json, library.properties, module.json' manifest files in the package
+(exit code 1)
