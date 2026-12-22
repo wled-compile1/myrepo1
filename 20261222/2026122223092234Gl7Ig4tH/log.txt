@@ -1,0 +1,243 @@
+Build 2026122223092234Gl7Ig4tH: https://github.com/wled/WLED/archive/refs/tags/v0.15.3.zip, base environment esp32s3dev_16MB_opi, hacks -
+Repo to build:
+https://github.com/wled/WLED/archive/refs/tags/v0.15.3.zip
+Environment to build:
+[env:custom_build]
+extends = env:esp32s3dev_16MB_opi
+build_flags = ${env:esp32s3dev_16MB_opi.build_flags} -D WLED_DISABLE_MQTT -D WLED_DISABLE_ALEXA -D WLED_DISABLE_HUESYNC -D WLED_DISABLE_ADALIGHT -D WLED_ENABLE_DMX -U DATA_PINS -D DATA_PINS=-1 -D NO_GFX -D NO_CIE1931 -D WLED_USE_PSRAM=0 -Ilib/NeoESP32RmtHI/include
+build_unflags = -D USERMOD_AUDIOREACTIVE
+lib_deps = 
+  ${env:esp32s3dev_16MB_opi.lib_deps}
+  https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA
+  adafruit/Adafruit GFX Library
+Hacks to apply:
+$ npm install
+npm warn deprecated osenv@0.1.5: This package is no longer supported.
+npm warn deprecated har-validator@5.1.5: this library is no longer supported
+npm warn deprecated q@1.5.1: You or someone you depend on is using Q, the JavaScript Promise library that gave JavaScript developers strong feelings about promises. They can almost certainly migrate to the native JavaScript promise now. Thank you literally everyone for joining me in this bet against the odds. Be excellent to each other.
+npm warn deprecated
+npm warn deprecated (For a CapTP with native promises, see @endo/eventual-send and @endo/captp)
+npm warn deprecated uuid@3.4.0: Please upgrade  to version 7 or higher.  Older versions may use Math.random() in certain circumstances, which is known to be problematic.  See https://v8.dev/blog/math-random for details.
+npm warn deprecated uuid@2.0.3: Please upgrade  to version 7 or higher.  Older versions may use Math.random() in certain circumstances, which is known to be problematic.  See https://v8.dev/blog/math-random for details.
+npm warn deprecated request@2.88.2: request has been deprecated, see https://github.com/request/request/issues/3142
+npm warn deprecated svgo@0.6.6: This SVGO version is no longer supported. Upgrade to v2.x.x.
+
+added 238 packages, and audited 239 packages in 2s
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+26 vulnerabilities (13 moderate, 10 high, 3 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+(exit code 0)
+$ pio run -e custom_build
+********************************************************************************
+If you like PlatformIO, please:
+- star it on GitHub > https://github.com/platformio/platformio-core
+- follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+- try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+********************************************************************************
+
+Processing custom_build (board: esp32-s3-devkitc-1; platform: espressif32@ ~6.3.2; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+*** use existing my_config.h ***
+Installing node packages
+npm install
+
+up to date, audited 239 packages in 503ms
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+26 vulnerabilities (13 moderate, 10 high, 3 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm run build
+
+> wled@0.15.3 build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+Web UI is already built
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-s3-devkitc-1.html
+PLATFORM: Espressif 32 (6.3.2) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 16MB Flash
+DEBUG: Current (esp-builtin) On-board (esp-builtin) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20009.0 (2.0.9) 
+ - tool-esptoolpy @ 1.40501.0 (4.5.1) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5 
+ - toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 46 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- AsyncTCP @ 3.4.7
+|-- FastLED @ 3.6.0
+|-- IRremoteESP8266 @ 2.8.2
+|-- NeoPixelBus @ 2.8.4+sha.a0919d1
+|-- ESPAsyncWebServerWLED @ 2.4.2+sha.39b830c
+|-- QuickEspNow @ 0.8.1+sha.2985a4a
+|-- arduinoFFT @ 2.0.1
+|-- ESP32 HUB75 LED MATRIX PANEL DMA Display @ 3.1.3+sha.b0249c8
+|-- Adafruit GFX Library @ 2.0.1
+|-- Wire @ 2.0.0
+|-- SD @ 2.0.0
+|-- SD_MMC @ 2.0.0
+|-- SPI @ 2.0.0
+|-- Update @ 2.0.0
+|-- EEPROM @ 2.0.0
+|-- ArduinoOTA @ 2.0.0
+|-- DNSServer @ 2.0.0
+|-- ESPmDNS @ 2.0.0
+|-- Ethernet @ 2.0.0
+|-- LittleFS @ 2.0.0
+|-- WiFi @ 2.0.0
+|-- NeoESP32RmtHI
+|-- ESP32 Async UDP @ 2.0.0
+|-- WebServer @ 2.0.0
+Building in release mode
+Compiling .pio/build/custom_build/libfe2/FastLED/FastLED.cpp.o
+Compiling .pio/build/custom_build/libfe2/FastLED/bitswap.cpp.o
+<command-line>: error: macro names must be identifiers
+<command-line>: warning: extra tokens at end of #undef directive
+Compiling .pio/build/custom_build/libfe2/FastLED/colorpalettes.cpp.o
+<command-line>: error: macro names must be identifiers
+<command-line>: warning: extra tokens at end of #undef directive
+Compiling .pio/build/custom_build/libfe2/FastLED/colorutils.cpp.o
+<command-line>: error: macro names must be identifiers
+<command-line>: warning: extra tokens at end of #undef directive
+<command-line>: error: macro names must be identifiers
+<command-line>: warning: extra tokens at end of #undef directive
+*** [.pio/build/custom_build/libfe2/FastLED/FastLED.cpp.o] Error 1
+*** [.pio/build/custom_build/libfe2/FastLED/colorpalettes.cpp.o] Error 1
+*** [.pio/build/custom_build/libfe2/FastLED/bitswap.cpp.o] Error 1
+*** [.pio/build/custom_build/libfe2/FastLED/colorutils.cpp.o] Error 1
+========================== [FAILED] Took 3.62 seconds ==========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:03.616
+==================== 1 failed, 0 succeeded in 00:00:03.616 ====================
+(exit code 1)
+Build failed, trying once more
+$ pio run -e custom_build
+Processing custom_build (board: esp32-s3-devkitc-1; platform: espressif32@ ~6.3.2; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+*** use existing my_config.h ***
+Installing node packages
+npm install
+
+up to date, audited 239 packages in 567ms
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+26 vulnerabilities (13 moderate, 10 high, 3 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm run build
+
+> wled@0.15.3 build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+Web UI is already built
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-s3-devkitc-1.html
+PLATFORM: Espressif 32 (6.3.2) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 16MB Flash
+DEBUG: Current (esp-builtin) On-board (esp-builtin) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20009.0 (2.0.9) 
+ - tool-esptoolpy @ 1.40501.0 (4.5.1) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5 
+ - toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 46 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- AsyncTCP @ 3.4.7
+|-- FastLED @ 3.6.0
+|-- IRremoteESP8266 @ 2.8.2
+|-- NeoPixelBus @ 2.8.4+sha.a0919d1
+|-- ESPAsyncWebServerWLED @ 2.4.2+sha.39b830c
+|-- QuickEspNow @ 0.8.1+sha.2985a4a
+|-- arduinoFFT @ 2.0.1
+|-- ESP32 HUB75 LED MATRIX PANEL DMA Display @ 3.1.3+sha.b0249c8
+|-- Adafruit GFX Library @ 2.0.1
+|-- Wire @ 2.0.0
+|-- SD @ 2.0.0
+|-- SD_MMC @ 2.0.0
+|-- SPI @ 2.0.0
+|-- Update @ 2.0.0
+|-- EEPROM @ 2.0.0
+|-- ArduinoOTA @ 2.0.0
+|-- DNSServer @ 2.0.0
+|-- ESPmDNS @ 2.0.0
+|-- Ethernet @ 2.0.0
+|-- LittleFS @ 2.0.0
+|-- WiFi @ 2.0.0
+|-- NeoESP32RmtHI
+|-- ESP32 Async UDP @ 2.0.0
+|-- WebServer @ 2.0.0
+Building in release mode
+Compiling .pio/build/custom_build/libfe2/FastLED/FastLED.cpp.o
+Compiling .pio/build/custom_build/libfe2/FastLED/bitswap.cpp.o
+<command-line>: error: macro names must be identifiers
+<command-line>: warning: extra tokens at end of #undef directive
+Compiling .pio/build/custom_build/libfe2/FastLED/colorpalettes.cpp.o
+<command-line>: error: macro names must be identifiers
+<command-line>: warning: extra tokens at end of #undef directive
+Compiling .pio/build/custom_build/libfe2/FastLED/colorutils.cpp.o
+<command-line>: error: macro names must be identifiers
+<command-line>: warning: extra tokens at end of #undef directive
+<command-line>: error: macro names must be identifiers
+<command-line>: warning: extra tokens at end of #undef directive
+*** [.pio/build/custom_build/libfe2/FastLED/FastLED.cpp.o] Error 1
+*** [.pio/build/custom_build/libfe2/FastLED/bitswap.cpp.o] Error 1
+*** [.pio/build/custom_build/libfe2/FastLED/colorpalettes.cpp.o] Error 1
+*** [.pio/build/custom_build/libfe2/FastLED/colorutils.cpp.o] Error 1
+========================== [FAILED] Took 3.64 seconds ==========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:03.637
+==================== 1 failed, 0 succeeded in 00:00:03.637 ====================
+(exit code 1)
