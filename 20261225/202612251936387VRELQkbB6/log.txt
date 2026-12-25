@@ -1,0 +1,508 @@
+Build 202612251936387VRELQkbB6: https://github.com/wled/WLED/archive/refs/tags/v0.13.0-b3.zip, base environment nodemcuv2, hacks -
+Repo to build:
+https://github.com/wled/WLED/archive/refs/tags/v0.13.0-b3.zip
+Environment to build:
+[env:custom_build]
+extends = env:nodemcuv2
+build_flags = ${env:nodemcuv2.build_flags} -D UM_AUDIOREACTIVE_ENABLE
+custom_usermods = audioreactive_v1 usermod_v2_four_line_display_ALT usermod_v2_rotary_encoder_ui_ALT
+Hacks to apply:
+$ npm install
+npm warn old lockfile
+npm warn old lockfile The package-lock.json file was created with an old version of npm,
+npm warn old lockfile so supplemental metadata must be fetched from the registry.
+npm warn old lockfile
+npm warn old lockfile This is a one-time fix-up, please be patient...
+npm warn old lockfile
+npm warn deprecated osenv@0.1.5: This package is no longer supported.
+npm warn deprecated har-validator@5.1.3: this library is no longer supported
+npm warn deprecated uuid@3.4.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated q@1.5.1: You or someone you depend on is using Q, the JavaScript Promise library that gave JavaScript developers strong feelings about promises. They can almost certainly migrate to the native JavaScript promise now. Thank you literally everyone for joining me in this bet against the odds. Be excellent to each other.
+npm warn deprecated
+npm warn deprecated (For a CapTP with native promises, see @endo/eventual-send and @endo/captp)
+npm warn deprecated debug@3.2.6: Debug versions >=3.2.0 <3.2.7 || >=4 <4.3.1 have a low-severity ReDos regression when used in a Node.js environment. It is recommended you upgrade to 3.2.7 or 4.3.1. (https://github.com/visionmedia/debug/issues/797)
+npm warn deprecated request@2.88.2: request has been deprecated, see https://github.com/request/request/issues/3142
+npm warn deprecated uuid@2.0.3: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated svgo@0.6.6: This SVGO version is no longer supported. Upgrade to v2.x.x.
+
+added 313 packages, and audited 314 packages in 4s
+
+10 packages are looking for funding
+  run `npm fund` for details
+
+34 vulnerabilities (1 low, 11 moderate, 16 high, 6 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+(exit code 0)
+$ pio run -e custom_build
+********************************************************************************
+If you like PlatformIO, please:
+- star it on GitHub > https://github.com/platformio/platformio-core
+- follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+- try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+********************************************************************************
+
+Processing custom_build (board: nodemcuv2; platform: espressif8266@2.6.2; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+*** use existing my_config.h ***
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif8266/nodemcuv2.html
+PLATFORM: Espressif 8266 (2.6.2) > NodeMCU 1.0 (ESP-12E Module)
+HARDWARE: ESP8266 80MHz, 80KB RAM, 4MB Flash
+PACKAGES: 
+ - framework-arduinoespressif8266 @ 3.20704.7 (2.7.4) 
+ - tool-esptool @ 1.413.0 (4.13) 
+ - tool-esptoolpy @ 1.30000.201119 (3.0.0) 
+ - toolchain-xtensa @ 2.40802.200502 (4.8.2)
+Converting wled00.ino
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 35 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- FastLED @ 3.4.0
+|-- IRremoteESP8266 @ 2.7.18
+|-- ESP Async WebServer @ 2.0.2+sha.d1a267c
+|-- ESPAsyncUDP @ 0.0.0-alpha+sha.697c75a025
+|-- NeoPixelBus @ 2.6.7
+|-- Wire @ 1.0
+|-- EEPROM @ 1.0
+|-- ArduinoOTA @ 1.0
+|-- DNSServer @ 1.1.1
+|-- ESP8266WiFi @ 1.0
+|-- ESP8266mDNS @ 1.2
+|-- ESPAsyncTCP @ 2.0.0
+|-- LittleFS(esp8266) @ 0.1.0
+|-- ESP8266WebServer @ 1.0
+Building in release mode
+Compiling .pio/build/custom_build/lib6d3/FastLED/FastLED.cpp.o
+Compiling .pio/build/custom_build/lib6d3/FastLED/bitswap.cpp.o
+Compiling .pio/build/custom_build/lib6d3/FastLED/colorpalettes.cpp.o
+Compiling .pio/build/custom_build/lib6d3/FastLED/colorutils.cpp.o
+Compiling .pio/build/custom_build/lib6d3/FastLED/hsv2rgb.cpp.o
+Compiling .pio/build/custom_build/lib6d3/FastLED/lib8tion.cpp.o
+Compiling .pio/build/custom_build/lib6d3/FastLED/noise.cpp.o
+Compiling .pio/build/custom_build/lib6d3/FastLED/platforms.cpp.o
+Compiling .pio/build/custom_build/lib6d3/FastLED/platforms/esp/32/clockless_rmt_esp32.cpp.o
+Compiling .pio/build/custom_build/lib6d3/FastLED/power_mgt.cpp.o
+Compiling .pio/build/custom_build/lib6d3/FastLED/wiring.cpp.o
+Compiling .pio/build/custom_build/src/FX.cpp.o
+Compiling .pio/build/custom_build/src/FX_fcn.cpp.o
+Compiling .pio/build/custom_build/src/alexa.cpp.o
+Compiling .pio/build/custom_build/src/blynk.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/FX_fcn.cpp:26:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+In file included from wled00/wled.h:80:0,
+                 from wled00/alexa.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+In file included from wled00/wled.h:80:0,
+                 from wled00/blynk.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/button.cpp.o
+Compiling .pio/build/custom_build/src/cfg.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/button.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/colors.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/cfg.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+In file included from wled00/wled.h:80:0,
+                 from wled00/colors.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/dmx.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/dmx.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/e131.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/e131.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/file.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/file.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/hue.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/hue.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/ir.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/ir.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/json.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/json.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/led.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/led.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/lx_parser.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/lx_parser.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/mqtt.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/mqtt.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/ntp.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/ntp.cpp:2:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/overlay.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/overlay.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/pin_manager.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/pin_manager.cpp:2:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/playlist.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/playlist.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/presets.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/presets.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/set.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/set.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/ConnAckPacket.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/PingRespPacket.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/PubAckPacket.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/PubCompPacket.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/PubRecPacket.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/PubRelPacket.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/PublishPacket.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/SubAckPacket.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/async-mqtt-client/AsyncMqttClient/Packets/UnsubAckPacket.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/blynk/Blynk/BlynkDebug.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/blynk/Blynk/BlynkHandlers.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/blynk/Blynk/BlynkTimer.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/blynk/Blynk/utility.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/blynk/BlynkSimpleEsp.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/dmx/ESPDMX.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/e131/ESPAsyncE131.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/espalexa/EspalexaDevice.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/network/Network.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/time/DS1307RTC.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/time/DateStrings.cpp.o
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif8266/tools/sdk/libc/xtensa-lx106-elf/include/string.h:163:0,
+                 from wled00/src/dependencies/time/DateStrings.cpp:22:
+/home/runner/.platformio/packages/framework-arduinoespressif8266/tools/sdk/libc/xtensa-lx106-elf/include/sys/string.h:33:0: warning: "strcpy_P" redefined [enabled by default]
+ #define strcpy_P(dest, src)          strncpy_P((dest), (src), SIZE_IRRELEVANT)
+ ^
+wled00/src/dependencies/time/DateStrings.cpp:20:0: note: this is the location of the previous definition
+ #define strcpy_P(dest, src) strcpy((dest), (src))
+ ^
+Compiling .pio/build/custom_build/src/src/dependencies/time/Time.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/timezone/Timezone.cpp.o
+Compiling .pio/build/custom_build/src/udp.cpp.o
+Compiling .pio/build/custom_build/src/um_manager.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/udp.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/usermod.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/um_manager.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+In file included from wled00/wled.h:80:0,
+                 from wled00/usermod.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/usermods_list.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/usermods_list.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/wled.cpp.o
+Compiling .pio/build/custom_build/src/wled00.ino.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/wled.cpp:2:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+In file included from wled00/wled.h:80:0,
+                 from /home/runner/work/myrepo1/myrepo1/src/WLED-0.13.0-b3/wled00/wled00.ino:13:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/wled_eeprom.cpp.o
+Compiling .pio/build/custom_build/src/wled_serial.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/wled_eeprom.cpp:2:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+In file included from wled00/wled.h:80:0,
+                 from wled00/wled_serial.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/wled_server.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/wled_server.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/ws.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/ws.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/src/xml.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from wled00/xml.cpp:1:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Generating LD script .pio/build/custom_build/ld/local.eagle.app.v6.common.ld
+Compiling .pio/build/custom_build/lib350/SoftwareSerial/SoftwareSerial.cpp.o
+Archiving .pio/build/custom_build/lib350/libSoftwareSerial.a
+Indexing .pio/build/custom_build/lib350/libSoftwareSerial.a
+Compiling .pio/build/custom_build/lib16a/SPI/SPI.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/IRac.cpp.o
+Archiving .pio/build/custom_build/lib16a/libSPI.a
+Indexing .pio/build/custom_build/lib16a/libSPI.a
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/IRrecv.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/IRsend.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/IRtext.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/IRtimer.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/IRutils.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Airwell.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Aiwa.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Amcor.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Argo.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Carrier.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Coolix.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Corona.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Daikin.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Delonghi.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Denon.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Dish.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Doshisha.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Ecoclim.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Electra.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_EliteScreens.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Epson.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Fujitsu.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_GICable.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_GlobalCache.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Goodweather.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Gree.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Haier.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Hitachi.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Inax.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_JVC.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Kelvinator.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_LG.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Lasertag.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Lego.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Lutron.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_MWM.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Magiquest.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Metz.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Midea.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_MilesTag2.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Mirage.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Mitsubishi.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_MitsubishiHeavy.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Multibrackets.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_NEC.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Neoclima.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Nikai.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Panasonic.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Pioneer.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Pronto.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_RC5_RC6.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_RCMM.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Samsung.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Sanyo.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Sharp.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Sherwood.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Sony.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Symphony.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Tcl.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Technibel.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Teco.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Toshiba.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Transcold.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Trotec.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Truma.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Vestel.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Voltas.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Whirlpool.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Whynter.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Xmp.cpp.o
+Compiling .pio/build/custom_build/lib502/IRremoteESP8266/ir_Zepeal.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/BearSSLHelpers.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/CertStoreBearSSL.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/ESP8266WiFi.cpp.o
+Archiving .pio/build/custom_build/lib502/libIRremoteESP8266.a
+Indexing .pio/build/custom_build/lib502/libIRremoteESP8266.a
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/ESP8266WiFiAP.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/ESP8266WiFiGeneric.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/ESP8266WiFiGratuitous.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/ESP8266WiFiMulti.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/ESP8266WiFiSTA-WPS.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/ESP8266WiFiSTA.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/ESP8266WiFiScan.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/WiFiClient.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/WiFiClientSecureAxTLS.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/WiFiClientSecureBearSSL.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/WiFiServer.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/WiFiServerSecureAxTLS.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/WiFiServerSecureBearSSL.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/WiFiUdp.cpp.o
+Compiling .pio/build/custom_build/lib0f7/ESPAsyncTCP/AsyncPrinter.cpp.o
+Compiling .pio/build/custom_build/lib0f7/ESPAsyncTCP/ESPAsyncTCP.cpp.o
+Compiling .pio/build/custom_build/lib0f7/ESPAsyncTCP/ESPAsyncTCPbuffer.cpp.o
+Archiving .pio/build/custom_build/lib9e9/libESP8266WiFi.a
+Indexing .pio/build/custom_build/lib9e9/libESP8266WiFi.a
+Compiling .pio/build/custom_build/lib0f7/ESPAsyncTCP/SyncClient.cpp.o
+Compiling .pio/build/custom_build/lib0f7/ESPAsyncTCP/tcp_axtls.c.o
+.pio/libdeps/custom_build/ESPAsyncTCP/src/ESPAsyncTCP.cpp: In member function 'bool AsyncClient::connect(IPAddress, uint16_t)':
+.pio/libdeps/custom_build/ESPAsyncTCP/src/ESPAsyncTCP.cpp:250:36: error: cannot convert 'IPAddress*' to 'ip_addr_t* {aka ip_addr*}' for argument '1' to 'netif* ip_route(ip_addr_t*)'
+   netif* interface = ip_route(&addr);
+                                    ^
+.pio/libdeps/custom_build/ESPAsyncTCP/src/ESPAsyncTCP.cpp: In member function 'void AsyncServer::begin()':
+.pio/libdeps/custom_build/ESPAsyncTCP/src/ESPAsyncTCP.cpp:1120:34: error: 'IPADDR_TYPE_ANY' was not declared in this scope
+   tcp_pcb* pcb = tcp_new_ip_type(IPADDR_TYPE_ANY);
+                                  ^
+.pio/libdeps/custom_build/ESPAsyncTCP/src/ESPAsyncTCP.cpp:1120:49: error: 'tcp_new_ip_type' was not declared in this scope
+   tcp_pcb* pcb = tcp_new_ip_type(IPADDR_TYPE_ANY);
+                                                 ^
+Compiling .pio/build/custom_build/libd9c/Hash/Hash.cpp.o
+*** [.pio/build/custom_build/lib0f7/ESPAsyncTCP/ESPAsyncTCP.cpp.o] Error 1
+========================= [FAILED] Took 23.16 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:23.162
+==================== 1 failed, 0 succeeded in 00:00:23.162 ====================
+(exit code 1)
+Build failed, trying once more
+$ pio run -e custom_build
+Processing custom_build (board: nodemcuv2; platform: espressif8266@2.6.2; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+*** use existing my_config.h ***
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif8266/nodemcuv2.html
+PLATFORM: Espressif 8266 (2.6.2) > NodeMCU 1.0 (ESP-12E Module)
+HARDWARE: ESP8266 80MHz, 80KB RAM, 4MB Flash
+PACKAGES: 
+ - framework-arduinoespressif8266 @ 3.20704.7 (2.7.4) 
+ - tool-esptool @ 1.413.0 (4.13) 
+ - tool-esptoolpy @ 1.30000.201119 (3.0.0) 
+ - toolchain-xtensa @ 2.40802.200502 (4.8.2)
+Converting wled00.ino
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 35 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- FastLED @ 3.4.0
+|-- IRremoteESP8266 @ 2.7.18
+|-- ESP Async WebServer @ 2.0.2+sha.d1a267c
+|-- ESPAsyncUDP @ 0.0.0-alpha+sha.697c75a025
+|-- NeoPixelBus @ 2.6.7
+|-- Wire @ 1.0
+|-- EEPROM @ 1.0
+|-- ArduinoOTA @ 1.0
+|-- DNSServer @ 1.1.1
+|-- ESP8266WiFi @ 1.0
+|-- ESP8266mDNS @ 1.2
+|-- ESPAsyncTCP @ 2.0.0
+|-- LittleFS(esp8266) @ 0.1.0
+|-- ESP8266WebServer @ 1.0
+Building in release mode
+Compiling .pio/build/custom_build/src/wled00.ino.cpp.o
+In file included from wled00/wled.h:80:0,
+                 from /home/runner/work/myrepo1/myrepo1/src/WLED-0.13.0-b3/wled00/wled00.ino:13:
+wled00/my_config.h:17:2: warning: #warning **** my_config.h: Settings from this file are honored **** [-Wcpp]
+ #warning **** my_config.h: Settings from this file are honored ****
+  ^
+Compiling .pio/build/custom_build/lib0f7/ESPAsyncTCP/ESPAsyncTCP.cpp.o
+Archiving .pio/build/custom_build/libd9c/libHash.a
+Compiling .pio/build/custom_build/libbc1/LittleFS/LittleFS.cpp.o
+Indexing .pio/build/custom_build/libd9c/libHash.a
+Compiling .pio/build/custom_build/libbc1/LittleFS/lfs.c.o
+.pio/libdeps/custom_build/ESPAsyncTCP/src/ESPAsyncTCP.cpp: In member function 'bool AsyncClient::connect(IPAddress, uint16_t)':
+.pio/libdeps/custom_build/ESPAsyncTCP/src/ESPAsyncTCP.cpp:250:36: error: cannot convert 'IPAddress*' to 'ip_addr_t* {aka ip_addr*}' for argument '1' to 'netif* ip_route(ip_addr_t*)'
+   netif* interface = ip_route(&addr);
+                                    ^
+.pio/libdeps/custom_build/ESPAsyncTCP/src/ESPAsyncTCP.cpp: In member function 'void AsyncServer::begin()':
+.pio/libdeps/custom_build/ESPAsyncTCP/src/ESPAsyncTCP.cpp:1120:34: error: 'IPADDR_TYPE_ANY' was not declared in this scope
+   tcp_pcb* pcb = tcp_new_ip_type(IPADDR_TYPE_ANY);
+                                  ^
+.pio/libdeps/custom_build/ESPAsyncTCP/src/ESPAsyncTCP.cpp:1120:49: error: 'tcp_new_ip_type' was not declared in this scope
+   tcp_pcb* pcb = tcp_new_ip_type(IPADDR_TYPE_ANY);
+                                                 ^
+*** [.pio/build/custom_build/lib0f7/ESPAsyncTCP/ESPAsyncTCP.cpp.o] Error 1
+========================== [FAILED] Took 2.27 seconds ==========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:02.274
+==================== 1 failed, 0 succeeded in 00:00:02.274 ====================
+(exit code 1)
