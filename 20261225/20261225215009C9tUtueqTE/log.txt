@@ -1,0 +1,359 @@
+Build 20261225215009C9tUtueqTE: https://github.com/wled/WLED/archive/refs/tags/v16.1.0.zip, base environment esp32s3dev_16MB_opi, hacks -
+Repo to build:
+https://github.com/wled/WLED/archive/refs/tags/v16.1.0.zip
+Environment to build:
+[env:custom_build]
+extends = env:esp32s3dev_16MB_opi
+build_flags = ${env:esp32s3dev_16MB_opi.build_flags} -D WLED_ENABLE_HUB75MATRIX -D SEENGREAT_MATRIX_S3_PINOUT -D SR_DMTYPE=254
+-D NO_GFX
+-D NO_CIE1931
+-D I2S_SDPIN=-1
+-D I2S_CKPIN=-1
+-D I2S_WSPIN=-1
+-D MCLK_PIN=-1
+Hacks to apply:
+$ npm install
+
+added 68 packages, and audited 69 packages in 1s
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (3 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+(exit code 0)
+pio project config failed:
+InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini' (project configuration file): 'Source contains parsing errors: '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini'
+	[line 903]: '-D NO_GFX\n'
+	[line 904]: '-D NO_CIE1931\n''
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 111, in read
+    self._parser.read(path, "utf-8")
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/configparser.py", line 690, in read
+    self._read(fp, filename)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/configparser.py", line 1104, in _read
+    raise e
+configparser.ParsingError: Source contains parsing errors: '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini'
+	[line 903]: '-D NO_GFX\n'
+	[line 904]: '-D NO_CIE1931\n'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/bin/pio", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/__main__.py", line 134, in main
+    maintenance.on_platformio_exit()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/maintenance.py", line 68, in on_platformio_exit
+    telemetry.on_exit()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/telemetry.py", line 177, in on_exit
+    TelemetryLogger().send()
+    ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/util.py", line 132, in get_instance
+    _instances[cls] = cls(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/telemetry.py", line 78, in __init__
+    self._http_session = HTTPSession()
+                         ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/http.py", line 52, in __init__
+    self.headers.update({"User-Agent": app.get_user_agent()})
+                                       ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 284, in get_user_agent
+    if not get_setting("enable_telemetry"):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 215, in get_setting
+    with State() as state:
+         ^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 95, in __init__
+    self.path = resolve_state_path("core_dir", "appstate.json")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 84, in resolve_state_path
+    state_dir = ProjectConfig.get_instance().get("platformio", conf_option_dir)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 524, in get_instance
+    instance = {"mtime": mtime, "config": ProjectConfig(path)}
+                                          ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 99, in __init__
+    self.read(path, parse_extra)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 113, in read
+    raise exception.InvalidProjectConfError(path, str(exc)) from exc
+platformio.project.exception.InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini' (project configuration file): 'Source contains parsing errors: '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini'
+	[line 903]: '-D NO_GFX\n'
+	[line 904]: '-D NO_CIE1931\n''
+Exception ignored in atexit callback: <function _finalize at 0x7fb08b0d8720>
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/telemetry.py", line 313, in _finalize
+    telemetry = TelemetryLogger()
+                ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/util.py", line 132, in get_instance
+    _instances[cls] = cls(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/telemetry.py", line 78, in __init__
+    self._http_session = HTTPSession()
+                         ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/http.py", line 52, in __init__
+    self.headers.update({"User-Agent": app.get_user_agent()})
+                                       ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 284, in get_user_agent
+    if not get_setting("enable_telemetry"):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 215, in get_setting
+    with State() as state:
+         ^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 95, in __init__
+    self.path = resolve_state_path("core_dir", "appstate.json")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 84, in resolve_state_path
+    state_dir = ProjectConfig.get_instance().get("platformio", conf_option_dir)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 524, in get_instance
+    instance = {"mtime": mtime, "config": ProjectConfig(path)}
+                                          ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 99, in __init__
+    self.read(path, parse_extra)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 113, in read
+    raise exception.InvalidProjectConfError(path, str(exc)) from exc
+platformio.project.exception.InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini' (project configuration file): 'Source contains parsing errors: '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini'
+	[line 903]: '-D NO_GFX\n'
+	[line 904]: '-D NO_CIE1931\n''
+pio project metadata failed:
+/myrepo1/src/WLED-16.1.0/platformio.ini' (project configuration file): 'Source contains parsing errors: '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini'
+	[line 903]: '-D NO_GFX\n'
+	[line 904]: '-D NO_CIE1931\n''
+Exception ignored in atexit callback: <function _finalize at 0x7fad11a43f60>
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/telemetry.py", line 313, in _finalize
+    telemetry = TelemetryLogger()
+                ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/util.py", line 132, in get_instance
+    _instances[cls] = cls(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/telemetry.py", line 78, in __init__
+    self._http_session = HTTPSession()
+                         ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/http.py", line 52, in __init__
+    self.headers.update({"User-Agent": app.get_user_agent()})
+                                       ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 284, in get_user_agent
+    if not get_setting("enable_telemetry"):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 215, in get_setting
+    with State() as state:
+         ^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 95, in __init__
+    self.path = resolve_state_path("core_dir", "appstate.json")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 84, in resolve_state_path
+    state_dir = ProjectConfig.get_instance().get("platformio", conf_option_dir)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 524, in get_instance
+    instance = {"mtime": mtime, "config": ProjectConfig(path)}
+                                          ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 99, in __init__
+    self.read(path, parse_extra)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 113, in read
+    raise exception.InvalidProjectConfError(path, str(exc)) from exc
+platformio.project.exception.InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini' (project configuration file): 'Source contains parsing errors: '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini'
+	[line 903]: '-D NO_GFX\n'
+	[line 904]: '-D NO_CIE1931\n''
+$ pio run -e custom_build
+InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini' (project configuration file): 'Source contains parsing errors: '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini'
+	[line 903]: '-D NO_GFX\n'
+	[line 904]: '-D NO_CIE1931\n''
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 111, in read
+    self._parser.read(path, "utf-8")
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/configparser.py", line 690, in read
+    self._read(fp, filename)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/configparser.py", line 1104, in _read
+    raise e
+configparser.ParsingError: Source contains parsing errors: '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini'
+	[line 903]: '-D NO_GFX\n'
+	[line 904]: '-D NO_CIE1931\n'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/bin/pio", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/__main__.py", line 134, in main
+    maintenance.on_platformio_exit()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/maintenance.py", line 68, in on_platformio_exit
+    telemetry.on_exit()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/telemetry.py", line 177, in on_exit
+    TelemetryLogger().send()
+    ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/util.py", line 132, in get_instance
+    _instances[cls] = cls(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/telemetry.py", line 78, in __init__
+    self._http_session = HTTPSession()
+                         ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/http.py", line 52, in __init__
+    self.headers.update({"User-Agent": app.get_user_agent()})
+                                       ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 284, in get_user_agent
+    if not get_setting("enable_telemetry"):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 215, in get_setting
+    with State() as state:
+         ^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 95, in __init__
+    self.path = resolve_state_path("core_dir", "appstate.json")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 84, in resolve_state_path
+    state_dir = ProjectConfig.get_instance().get("platformio", conf_option_dir)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 524, in get_instance
+    instance = {"mtime": mtime, "config": ProjectConfig(path)}
+                                          ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 99, in __init__
+    self.read(path, parse_extra)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 113, in read
+    raise exception.InvalidProjectConfError(path, str(exc)) from exc
+platformio.project.exception.InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini' (project configuration file): 'Source contains parsing errors: '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini'
+	[line 903]: '-D NO_GFX\n'
+	[line 904]: '-D NO_CIE1931\n''
+Exception ignored in atexit callback: <function _finalize at 0x7f96dec43f60>
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/telemetry.py", line 313, in _finalize
+    telemetry = TelemetryLogger()
+                ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/util.py", line 132, in get_instance
+    _instances[cls] = cls(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/telemetry.py", line 78, in __init__
+    self._http_session = HTTPSession()
+                         ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/http.py", line 52, in __init__
+    self.headers.update({"User-Agent": app.get_user_agent()})
+                                       ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 284, in get_user_agent
+    if not get_setting("enable_telemetry"):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 215, in get_setting
+    with State() as state:
+         ^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 95, in __init__
+    self.path = resolve_state_path("core_dir", "appstate.json")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 84, in resolve_state_path
+    state_dir = ProjectConfig.get_instance().get("platformio", conf_option_dir)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 524, in get_instance
+    instance = {"mtime": mtime, "config": ProjectConfig(path)}
+                                          ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 99, in __init__
+    self.read(path, parse_extra)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 113, in read
+    raise exception.InvalidProjectConfError(path, str(exc)) from exc
+platformio.project.exception.InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini' (project configuration file): 'Source contains parsing errors: '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini'
+	[line 903]: '-D NO_GFX\n'
+	[line 904]: '-D NO_CIE1931\n''
+(exit code 1)
+Build failed, trying once more
+$ pio run -e custom_build
+InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini' (project configuration file): 'Source contains parsing errors: '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini'
+	[line 903]: '-D NO_GFX\n'
+	[line 904]: '-D NO_CIE1931\n''
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 111, in read
+    self._parser.read(path, "utf-8")
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/configparser.py", line 690, in read
+    self._read(fp, filename)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/configparser.py", line 1104, in _read
+    raise e
+configparser.ParsingError: Source contains parsing errors: '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini'
+	[line 903]: '-D NO_GFX\n'
+	[line 904]: '-D NO_CIE1931\n'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/bin/pio", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/__main__.py", line 134, in main
+    maintenance.on_platformio_exit()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/maintenance.py", line 68, in on_platformio_exit
+    telemetry.on_exit()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/telemetry.py", line 177, in on_exit
+    TelemetryLogger().send()
+    ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/util.py", line 132, in get_instance
+    _instances[cls] = cls(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/telemetry.py", line 78, in __init__
+    self._http_session = HTTPSession()
+                         ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/http.py", line 52, in __init__
+    self.headers.update({"User-Agent": app.get_user_agent()})
+                                       ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 284, in get_user_agent
+    if not get_setting("enable_telemetry"):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 215, in get_setting
+    with State() as state:
+         ^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 95, in __init__
+    self.path = resolve_state_path("core_dir", "appstate.json")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 84, in resolve_state_path
+    state_dir = ProjectConfig.get_instance().get("platformio", conf_option_dir)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 524, in get_instance
+    instance = {"mtime": mtime, "config": ProjectConfig(path)}
+                                          ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 99, in __init__
+    self.read(path, parse_extra)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 113, in read
+    raise exception.InvalidProjectConfError(path, str(exc)) from exc
+platformio.project.exception.InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini' (project configuration file): 'Source contains parsing errors: '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini'
+	[line 903]: '-D NO_GFX\n'
+	[line 904]: '-D NO_CIE1931\n''
+Exception ignored in atexit callback: <function _finalize at 0x7f90438cff60>
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/telemetry.py", line 313, in _finalize
+    telemetry = TelemetryLogger()
+                ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/util.py", line 132, in get_instance
+    _instances[cls] = cls(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/telemetry.py", line 78, in __init__
+    self._http_session = HTTPSession()
+                         ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/http.py", line 52, in __init__
+    self.headers.update({"User-Agent": app.get_user_agent()})
+                                       ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 284, in get_user_agent
+    if not get_setting("enable_telemetry"):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 215, in get_setting
+    with State() as state:
+         ^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 95, in __init__
+    self.path = resolve_state_path("core_dir", "appstate.json")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/app.py", line 84, in resolve_state_path
+    state_dir = ProjectConfig.get_instance().get("platformio", conf_option_dir)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 524, in get_instance
+    instance = {"mtime": mtime, "config": ProjectConfig(path)}
+                                          ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 99, in __init__
+    self.read(path, parse_extra)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/platformio/project/config.py", line 113, in read
+    raise exception.InvalidProjectConfError(path, str(exc)) from exc
+platformio.project.exception.InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini' (project configuration file): 'Source contains parsing errors: '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini'
+	[line 903]: '-D NO_GFX\n'
+	[line 904]: '-D NO_CIE1931\n''
+(exit code 1)
