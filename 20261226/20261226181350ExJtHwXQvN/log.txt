@@ -1,0 +1,360 @@
+Build 20261226181350ExJtHwXQvN: https://github.com/wled/WLED/archive/refs/tags/v16.1.0.zip, base environment esp32dev, hacks -
+Repo to build:
+https://github.com/wled/WLED/archive/refs/tags/v16.1.0.zip
+Environment to build:
+[env:custom_build]
+extends = env:esp32dev
+build_flags = ${env:esp32dev.build_flags} -D WLED_ENABLE_AOTA -D WLED_NTP_ENABLED=true -D WLED_DISABLE_ALEXA -D WLED_DISABLE_LOXONE -D WLED_DISABLE_ADALIGHT -D WLED_ENABLE_DMX -D WLED_ENABLE_DMX_OUTPUT -D WLED_ENABLE_DMX_INPUT -D SERVERNAME='"WLED-Master"' -D WLED_ENABLE_USERMOD_PAGE -D WLED_ENABLE_GIF -D WLED_USE_AA_PIXELS -D UM_AUDIOREACTIVE_ENABLE -D SR_DMTYPE=1 -D I2S_SDPIN=33 -D I2S_WSPIN=15 -D I2S_CKPIN=14
+custom_usermods = audioreactive udp_name_sync PS_Comet
+Hacks to apply:
+$ npm install
+
+added 68 packages, and audited 69 packages in 1s
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (3 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+(exit code 0)
+$ pio run -e custom_build
+********************************************************************************
+If you like PlatformIO, please:
+- star it on GitHub > https://github.com/platformio/platformio-core
+- follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+- try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+********************************************************************************
+
+Processing custom_build (board: esp32dev; platform: https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip; framework: arduino)
+--------------------------------------------------------------------------------
+Library Manager: Installing SPI
+Verbose mode can be enabled via `-v, --verbose` option
+*** use existing my_config.h ***
+Installing node packages
+npm ci
+
+added 68 packages, and audited 69 packages in 817ms
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (3 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm run build
+
+> wled@16.1.0 build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+Web UI is already built
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (2024.6.0) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 2.0.18+sha.8ba0dc0 
+ - tool-esptoolpy @ 4.7.4 
+ - tool-mklittlefs @ 3.2.0 
+ - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 42 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- AsyncTCP @ 3.4.7
+|-- AnimatedGIF @ 1.4.7
+|-- GifDecoder @ 1.1.0+sha.bc3af18
+|-- esp_dmx @ 3.1.1+sha.47db25d8
+|-- esp-mdns-fix @ 0.0.0+sha.4c99bef
+|-- IRremoteESP8266 @ 2.8.2
+|-- NeoPixelBus @ 2.8.4+sha.1d7ff38
+|-- ESPAsyncWebServerWLED @ 2.4.2+sha.39b830c
+|-- AsyncMqttClient @ 0.9.0
+|-- QuickEspNow @ 0.8.1+sha.2985a4a
+|-- audioreactive
+|-- udp_name_sync
+|-- PS Comet
+|-- ESPmDNS @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Update @ 2.0.0
+|-- ArduinoOTA @ 2.0.0
+|-- DNSServer @ 2.0.0
+|-- Ethernet @ 2.0.0
+|-- LittleFS @ 2.0.0
+|-- SPI @ 2.0.0
+|-- WiFi @ 2.0.0
+|-- NeoESP32RmtHI
+|-- ESP32 Async UDP @ 2.0.0
+|-- WebServer @ 2.0.0
+Building in release mode
+Compiling .pio/build/custom_build/lib47b/esp-mdns-fix/mdns.c.o
+Compiling .pio/build/custom_build/lib47b/esp-mdns-fix/mdns_console.c.o
+Compiling .pio/build/custom_build/lib47b/esp-mdns-fix/mdns_networking_lwip.c.o
+Compiling .pio/build/custom_build/lib849/audioreactive/audio_reactive.cpp.o
+Compiling .pio/build/custom_build/lib3bf/udp_name_sync/udp_name_sync.cpp.o
+Compiling .pio/build/custom_build/lib7cc/PS_Comet/PS_Comet.cpp.o
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:14,
+                 from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_types_deprecated.h:63:31: warning: 'adc_digi_pattern_table_t' is deprecated [-Wdeprecated-declarations]
+     adc_digi_pattern_table_t *adc1_pattern;  /*!<Pointer to pattern table for digital controller. The table size defined by `adc1_pattern_len`. */
+                               ^~~~~~~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:14,
+                 from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_types_deprecated.h:39:3: note: declared here
+ } adc_digi_pattern_table_t __attribute__((deprecated));
+   ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:14,
+                 from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_types_deprecated.h:64:31: warning: 'adc_digi_pattern_table_t' is deprecated [-Wdeprecated-declarations]
+     adc_digi_pattern_table_t *adc2_pattern;  /*!<Refer to `adc1_pattern` */
+                               ^~~~~~~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:14,
+                 from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_types_deprecated.h:39:3: note: declared here
+ } adc_digi_pattern_table_t __attribute__((deprecated));
+   ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from usermods/audioreactive/audio_reactive.cpp:164:
+usermods/audioreactive/audio_source.h: In member function 'virtual void I2SAdcSource::initialize(int8_t, int8_t, int8_t, int8_t)':
+usermods/audioreactive/audio_source.h:623:57: warning: 'esp_err_t adc_gpio_init(adc_unit_t, adc_channel_t)' is deprecated [-Wdeprecated-declarations]
+         adc_gpio_init(ADC_UNIT_1, adc_channel_t(channel));
+                                                         ^
+In file included from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:157:11: note: declared here
+ esp_err_t adc_gpio_init(adc_unit_t adc_unit, adc_channel_t channel) __attribute__((deprecated));;
+           ^~~~~~~~~~~~~
+In file included from usermods/audioreactive/audio_reactive.cpp:164:
+usermods/audioreactive/audio_source.h:623:57: warning: 'esp_err_t adc_gpio_init(adc_unit_t, adc_channel_t)' is deprecated [-Wdeprecated-declarations]
+         adc_gpio_init(ADC_UNIT_1, adc_channel_t(channel));
+                                                         ^
+In file included from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:157:11: note: declared here
+ esp_err_t adc_gpio_init(adc_unit_t adc_unit, adc_channel_t channel) __attribute__((deprecated));;
+           ^~~~~~~~~~~~~
+Compiling .pio/build/custom_build/lib7a7/NeoESP32RmtHI/NeoEsp32RmtHI.S.o
+Compiling .pio/build/custom_build/lib7a7/NeoESP32RmtHI/NeoEsp32RmtHIMethod.cpp.o
+Compiling .pio/build/custom_build/src/FX.cpp.o
+Compiling .pio/build/custom_build/src/FX_2Dfcn.cpp.o
+Compiling .pio/build/custom_build/src/FX_fcn.cpp.o
+Compiling .pio/build/custom_build/src/FXparticleSystem.cpp.o
+wled00/FX.cpp: In function 'void mode_fire_flicker()':
+wled00/FX.cpp:1380:114: error: call of overloaded 'setPixelColor(unsigned int&, int, int, int, int)' is ambiguous
+       SEGMENT.setPixelColor(i, MAX(r - flicker, 0), MAX(g - flicker, 0), MAX(b - flicker, 0), MAX(w - flicker, 0));
+                                                                                                                  ^
+In file included from wled00/wled.h:199,
+                 from wled00/FX.cpp:13:
+wled00/FX.h:696:17: note: candidate: 'void Segment::setPixelColor(int, byte, byte, byte, byte) const'
+     inline void setPixelColor(int n, byte r, byte g, byte b, byte w = 0) const { setPixelColor(n, RGBW32(r,g,b,w)); }
+                 ^~~~~~~~~~~~~
+wled00/FX.h:701:17: note: candidate: 'void Segment::setPixelColor(float, uint8_t, uint8_t, uint8_t, uint8_t, bool) const'
+     inline void setPixelColor(float i, uint8_t r, uint8_t g, uint8_t b, uint8_t w = 0, bool aa = true) const { setPixelColor(i, RGBW32(r,g,b,w), aa); }
+                 ^~~~~~~~~~~~~
+wled00/FX.cpp: In function 'void mode_starburst()':
+wled00/FX.cpp:3728:37: error: call of overloaded 'setPixelColor(unsigned int&, CRGB&)' is ambiguous
+           SEGMENT.setPixelColor(p, c);
+                                     ^
+In file included from wled00/wled.h:199,
+                 from wled00/FX.cpp:13:
+wled00/FX.h:697:17: note: candidate: 'void Segment::setPixelColor(int, CRGB) const'
+     inline void setPixelColor(int n, CRGB c) const                             { setPixelColor(n, RGBW32(c.r,c.g,c.b,0)); }
+                 ^~~~~~~~~~~~~
+wled00/FX.h:702:17: note: candidate: 'void Segment::setPixelColor(float, CRGB, bool) const'
+     inline void setPixelColor(float i, CRGB c, bool aa = true) const                                         { setPixelColor(i, RGBW32(c.r,c.g,c.b,0), aa); }
+                 ^~~~~~~~~~~~~
+wled00/FX.cpp: In function 'void mode_pacifica()':
+wled00/FX.cpp:4259:31: error: call of overloaded 'setPixelColor(unsigned int&, CRGB&)' is ambiguous
+     SEGMENT.setPixelColor(i, c);
+                               ^
+In file included from wled00/wled.h:199,
+                 from wled00/FX.cpp:13:
+wled00/FX.h:697:17: note: candidate: 'void Segment::setPixelColor(int, CRGB) const'
+     inline void setPixelColor(int n, CRGB c) const                             { setPixelColor(n, RGBW32(c.r,c.g,c.b,0)); }
+                 ^~~~~~~~~~~~~
+wled00/FX.h:702:17: note: candidate: 'void Segment::setPixelColor(float, CRGB, bool) const'
+     inline void setPixelColor(float i, CRGB c, bool aa = true) const                                         { setPixelColor(i, RGBW32(c.r,c.g,c.b,0), aa); }
+                 ^~~~~~~~~~~~~
+wled00/FX.cpp: In function 'void mode_freqwave()':
+wled00/FX.cpp:7666:42: error: call of overloaded 'setPixelColor(unsigned int, CRGB&)' is ambiguous
+     SEGMENT.setPixelColor(SEGLEN/2, color);
+                                          ^
+In file included from wled00/wled.h:199,
+                 from wled00/FX.cpp:13:
+wled00/FX.h:697:17: note: candidate: 'void Segment::setPixelColor(int, CRGB) const'
+     inline void setPixelColor(int n, CRGB c) const                             { setPixelColor(n, RGBW32(c.r,c.g,c.b,0)); }
+                 ^~~~~~~~~~~~~
+wled00/FX.h:702:17: note: candidate: 'void Segment::setPixelColor(float, CRGB, bool) const'
+     inline void setPixelColor(float i, CRGB c, bool aa = true) const                                         { setPixelColor(i, RGBW32(c.r,c.g,c.b,0), aa); }
+                 ^~~~~~~~~~~~~
+*** [.pio/build/custom_build/src/FX.cpp.o] Error 1
+========================= [FAILED] Took 10.65 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:10.654
+==================== 1 failed, 0 succeeded in 00:00:10.654 ====================
+(exit code 1)
+Build failed, trying once more
+$ pio run -e custom_build
+Processing custom_build (board: esp32dev; platform: https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip; framework: arduino)
+--------------------------------------------------------------------------------
+Library Manager: Installing SPI
+Verbose mode can be enabled via `-v, --verbose` option
+*** use existing my_config.h ***
+Installing node packages
+npm ci
+
+added 68 packages, and audited 69 packages in 922ms
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (3 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm run build
+
+> wled@16.1.0 build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+Web UI is already built
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (2024.6.0) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 2.0.18+sha.8ba0dc0 
+ - tool-esptoolpy @ 4.7.4 
+ - tool-mklittlefs @ 3.2.0 
+ - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 42 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- AsyncTCP @ 3.4.7
+|-- AnimatedGIF @ 1.4.7
+|-- GifDecoder @ 1.1.0+sha.bc3af18
+|-- esp_dmx @ 3.1.1+sha.47db25d8
+|-- esp-mdns-fix @ 0.0.0+sha.4c99bef
+|-- IRremoteESP8266 @ 2.8.2
+|-- NeoPixelBus @ 2.8.4+sha.1d7ff38
+|-- ESPAsyncWebServerWLED @ 2.4.2+sha.39b830c
+|-- AsyncMqttClient @ 0.9.0
+|-- QuickEspNow @ 0.8.1+sha.2985a4a
+|-- audioreactive
+|-- udp_name_sync
+|-- PS Comet
+|-- ESPmDNS @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Update @ 2.0.0
+|-- ArduinoOTA @ 2.0.0
+|-- DNSServer @ 2.0.0
+|-- Ethernet @ 2.0.0
+|-- LittleFS @ 2.0.0
+|-- SPI @ 2.0.0
+|-- WiFi @ 2.0.0
+|-- NeoESP32RmtHI
+|-- ESP32 Async UDP @ 2.0.0
+|-- WebServer @ 2.0.0
+Building in release mode
+Compiling .pio/build/custom_build/src/FX.cpp.o
+Compiling .pio/build/custom_build/src/alexa.cpp.o
+Compiling .pio/build/custom_build/src/bus_manager.cpp.o
+Compiling .pio/build/custom_build/src/button.cpp.o
+wled00/FX.cpp: In function 'void mode_fire_flicker()':
+wled00/FX.cpp:1380:114: error: call of overloaded 'setPixelColor(unsigned int&, int, int, int, int)' is ambiguous
+       SEGMENT.setPixelColor(i, MAX(r - flicker, 0), MAX(g - flicker, 0), MAX(b - flicker, 0), MAX(w - flicker, 0));
+                                                                                                                  ^
+In file included from wled00/wled.h:199,
+                 from wled00/FX.cpp:13:
+wled00/FX.h:696:17: note: candidate: 'void Segment::setPixelColor(int, byte, byte, byte, byte) const'
+     inline void setPixelColor(int n, byte r, byte g, byte b, byte w = 0) const { setPixelColor(n, RGBW32(r,g,b,w)); }
+                 ^~~~~~~~~~~~~
+wled00/FX.h:701:17: note: candidate: 'void Segment::setPixelColor(float, uint8_t, uint8_t, uint8_t, uint8_t, bool) const'
+     inline void setPixelColor(float i, uint8_t r, uint8_t g, uint8_t b, uint8_t w = 0, bool aa = true) const { setPixelColor(i, RGBW32(r,g,b,w), aa); }
+                 ^~~~~~~~~~~~~
+wled00/FX.cpp: In function 'void mode_starburst()':
+wled00/FX.cpp:3728:37: error: call of overloaded 'setPixelColor(unsigned int&, CRGB&)' is ambiguous
+           SEGMENT.setPixelColor(p, c);
+                                     ^
+In file included from wled00/wled.h:199,
+                 from wled00/FX.cpp:13:
+wled00/FX.h:697:17: note: candidate: 'void Segment::setPixelColor(int, CRGB) const'
+     inline void setPixelColor(int n, CRGB c) const                             { setPixelColor(n, RGBW32(c.r,c.g,c.b,0)); }
+                 ^~~~~~~~~~~~~
+wled00/FX.h:702:17: note: candidate: 'void Segment::setPixelColor(float, CRGB, bool) const'
+     inline void setPixelColor(float i, CRGB c, bool aa = true) const                                         { setPixelColor(i, RGBW32(c.r,c.g,c.b,0), aa); }
+                 ^~~~~~~~~~~~~
+wled00/FX.cpp: In function 'void mode_pacifica()':
+wled00/FX.cpp:4259:31: error: call of overloaded 'setPixelColor(unsigned int&, CRGB&)' is ambiguous
+     SEGMENT.setPixelColor(i, c);
+                               ^
+In file included from wled00/wled.h:199,
+                 from wled00/FX.cpp:13:
+wled00/FX.h:697:17: note: candidate: 'void Segment::setPixelColor(int, CRGB) const'
+     inline void setPixelColor(int n, CRGB c) const                             { setPixelColor(n, RGBW32(c.r,c.g,c.b,0)); }
+                 ^~~~~~~~~~~~~
+wled00/FX.h:702:17: note: candidate: 'void Segment::setPixelColor(float, CRGB, bool) const'
+     inline void setPixelColor(float i, CRGB c, bool aa = true) const                                         { setPixelColor(i, RGBW32(c.r,c.g,c.b,0), aa); }
+                 ^~~~~~~~~~~~~
+wled00/FX.cpp: In function 'void mode_freqwave()':
+wled00/FX.cpp:7666:42: error: call of overloaded 'setPixelColor(unsigned int, CRGB&)' is ambiguous
+     SEGMENT.setPixelColor(SEGLEN/2, color);
+                                          ^
+In file included from wled00/wled.h:199,
+                 from wled00/FX.cpp:13:
+wled00/FX.h:697:17: note: candidate: 'void Segment::setPixelColor(int, CRGB) const'
+     inline void setPixelColor(int n, CRGB c) const                             { setPixelColor(n, RGBW32(c.r,c.g,c.b,0)); }
+                 ^~~~~~~~~~~~~
+wled00/FX.h:702:17: note: candidate: 'void Segment::setPixelColor(float, CRGB, bool) const'
+     inline void setPixelColor(float i, CRGB c, bool aa = true) const                                         { setPixelColor(i, RGBW32(c.r,c.g,c.b,0), aa); }
+                 ^~~~~~~~~~~~~
+Compiling .pio/build/custom_build/src/cfg.cpp.o
+*** [.pio/build/custom_build/src/FX.cpp.o] Error 1
+========================= [FAILED] Took 11.41 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:11.412
+==================== 1 failed, 0 succeeded in 00:00:11.412 ====================
+(exit code 1)
