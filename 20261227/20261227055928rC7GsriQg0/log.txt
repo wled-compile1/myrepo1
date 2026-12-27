@@ -1,0 +1,349 @@
+Build 20261227055928rC7GsriQg0: https://github.com/wled/WLED/archive/refs/tags/v16.1.0.zip, base environment nodemcuv2_compat, hacks -
+Repo to build:
+https://github.com/wled/WLED/archive/refs/tags/v16.1.0.zip
+Environment to build:
+[env:custom_build]
+extends = env:nodemcuv2_compat
+build_flags = ${env:nodemcuv2_compat.build_flags} -D WLED_DISABLE_MQTT -D WLED_DISABLE_ALEXA -D WLED_DISABLE_HUESYNC -D WLED_DISABLE_INFRARED
+custom_usermods = audioreactive seven_segment_display_reloaded
+Hacks to apply:
+$ npm install
+
+added 68 packages, and audited 69 packages in 1s
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (3 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+(exit code 0)
+$ pio run -e custom_build
+********************************************************************************
+If you like PlatformIO, please:
+- star it on GitHub > https://github.com/platformio/platformio-core
+- follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+- try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+********************************************************************************
+
+Processing custom_build (platform: espressif8266@4.2.0; board: nodemcuv2; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+*** use existing my_config.h ***
+Installing node packages
+npm ci
+
+added 68 packages, and audited 69 packages in 772ms
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (3 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm run build
+
+> wled@16.1.0 build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+Web UI is already built
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif8266/nodemcuv2.html
+PLATFORM: Espressif 8266 (4.2.0) > NodeMCU 1.0 (ESP-12E Module)
+HARDWARE: ESP8266 80MHz, 80KB RAM, 4MB Flash
+PACKAGES: 
+ - framework-arduinoespressif8266 @ 3.30102.0 (3.1.2) 
+ - tool-esptool @ 2.50400.0 (5.4.0) 
+ - tool-esptoolpy @ 2.41100.260830 (4.11.0) 
+ - toolchain-xtensa @ 2.100300.220621 (10.3.0)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 50 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- ESPAsyncTCP @ 1.2.2
+|-- ESPAsyncUDP @ 0.0.0-alpha+sha.697c75a025
+|-- ESP8266PWM
+|-- ArduinoUZlib @ 0.0.1+sha.20aff95
+|-- IRremoteESP8266 @ 2.8.2
+|-- NeoPixelBus @ 2.8.4+sha.1d7ff38
+|-- ESPAsyncWebServerWLED @ 2.4.2+sha.39b830c
+|-- AsyncMqttClient @ 0.9.0
+|-- QuickEspNow @ 0.8.1+sha.2985a4a
+|-- audioreactive
+|-- seven_segment_display_reloaded
+|-- Wire @ 1.0
+|-- Hash @ 1.0
+|-- ArduinoOTA @ 1.0
+|-- DNSServer @ 1.1.1
+|-- ESP8266WiFi @ 1.0
+|-- ESP8266mDNS @ 1.2
+|-- LittleFS @ 0.1.0
+|-- SPI @ 1.0
+|-- ESP8266WebServer @ 1.0
+Building in release mode
+Compiling .pio/build/custom_build/lib849/audioreactive/audio_reactive.cpp.o
+Compiling .pio/build/custom_build/lib381/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp.o
+Compiling .pio/build/custom_build/src/FX.cpp.o
+Compiling .pio/build/custom_build/src/FX_2Dfcn.cpp.o
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:10:2: error: #error "This user mod requires MQTT to be enabled."
+   10 | #error "This user mod requires MQTT to be enabled."
+      |  ^~~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp: In member function 'void UsermodSSDR::_publishMQTTint_P(const char*, int)':
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:284:8: error: 'mqtt' was not declared in this scope
+  284 |     if(mqtt == NULL) return;
+      |        ^~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:288:41: error: 'mqttDeviceTopic' was not declared in this scope
+  288 |     sprintf_P(buffer, PSTR("%s/%S/%S"), mqttDeviceTopic, _str_name, subTopic);
+      |                                         ^~~~~~~~~~~~~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:290:5: error: 'mqtt' was not declared in this scope
+  290 |     mqtt->publish(buffer, 2, true, valBuffer);
+      |     ^~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp: In member function 'void UsermodSSDR::_publishMQTTstr_P(const char*, String)':
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:295:8: error: 'mqtt' was not declared in this scope
+  295 |     if(mqtt == NULL) return;
+      |        ^~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:297:41: error: 'mqttDeviceTopic' was not declared in this scope
+  297 |     sprintf_P(buffer, PSTR("%s/%S/%S"), mqttDeviceTopic, _str_name, subTopic);
+      |                                         ^~~~~~~~~~~~~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:298:5: error: 'mqtt' was not declared in this scope
+  298 |     mqtt->publish(buffer, 2, true, Value.c_str(), Value.length());
+      |     ^~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp: In member function 'virtual void UsermodSSDR::onMqttConnect(bool)':
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:505:9: error: 'mqttDeviceTopic' was not declared in this scope
+  505 |     if (mqttDeviceTopic[0] != 0)
+      |         ^~~~~~~~~~~~~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:510:7: error: 'mqtt' was not declared in this scope
+  510 |       mqtt->subscribe(subBuffer, 2);
+      |       ^~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:513:9: error: 'mqttGroupTopic' was not declared in this scope
+  513 |     if (mqttGroupTopic[0] != 0)
+      |         ^~~~~~~~~~~~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:517:7: error: 'mqtt' was not declared in this scope
+  517 |       mqtt->subscribe(subBuffer, 2);
+      |       ^~~~
+wled00/FX.cpp: In function 'void mode_random_chase()':
+wled00/FX.cpp:1832:11: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 1832 |     if (i == SEGLEN -1U && SEGENV.aux1 != (it & 0xFFFFU)) { //new first color in next frame
+      |         ~~^~~~~~~~~~~~~
+wled00/FX.cpp: In function 'void mode_ColorClouds()':
+wled00/FX.cpp:5011:21: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 5011 |   for (int i = 0; i < SEGLEN; i++) {
+wled00/FX.cpp: In function 'void mode_morsecode()':
+wled00/FX.cpp:5197:23: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 5197 |     for (int i = 0; i < SEGLEN; i++) {
+wled00/FX.cpp:5222:40: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 5222 |     for (int pixel = firstPixel; pixel < SEGLEN; pixel += length) {
+wled00/FX.cpp: In function 'void mode_shimmer()':
+wled00/FX.cpp:5291:21: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 5291 |   for (int i = 0; i < SEGLEN; i++) {
+wled00/FX.cpp: In function 'void mode_2Dgameoflife()':
+wled00/FX.cpp:5640:40: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'int' [-Wsign-compare]
+ 5640 |       cells[i].edgeCell = (x == 0 || x == cols-1 || y == 0 || y == rows-1);
+      |                                      ~~^~~~~~~~~
+wled00/FX.cpp:5640:65: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'int' [-Wsign-compare]
+ 5640 |       cells[i].edgeCell = (x == 0 || x == cols-1 || y == 0 || y == rows-1);
+      |                                                               ~~^~~~~~~~~
+wled00/FX.cpp:5646:42: warning: comparison of integer expressions of different signedness: 'long unsigned int' and 'long int' [-Wsign-compare]
+ 5646 |   if (paused || (strip.now - SEGENV.step < 1000 / map(SEGMENT.speed,0,255,1,42))) {
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+wled00/FX.cpp: In function 'void mode_2Dscrollingtext()':
+wled00/FX.cpp:6713:11: warning: unused variable 'fontWidth' [-Wunused-variable]
+ 6713 |   uint8_t fontWidth = fontManager.getFontWidth(); // for fonts with variable width, this is the max letter width
+      |           ^~~~~~~~~
+wled00/FX.cpp: In function 'void mode_2DGEQ()':
+wled00/FX.cpp:7830:19: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'const int' [-Wsign-compare]
+ 7830 |     if (barHeight > rows) barHeight = rows;                      // map() can overshoot
+      |         ~~~~~~~~~~^~~~~~
+wled00/FX.cpp:7834:21: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 7834 |     for (int y=0; y < barHeight; y++) {
+      |                   ~~^~~~~~~~~~~
+*** [.pio/build/custom_build/lib381/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp.o] Error 1
+========================== [FAILED] Took 8.24 seconds ==========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:08.245
+==================== 1 failed, 0 succeeded in 00:00:08.245 ====================
+(exit code 1)
+Build failed, trying once more
+$ pio run -e custom_build
+Processing custom_build (platform: espressif8266@4.2.0; board: nodemcuv2; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+*** use existing my_config.h ***
+Installing node packages
+npm ci
+
+added 68 packages, and audited 69 packages in 780ms
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (3 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm run build
+
+> wled@16.1.0 build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+Web UI is already built
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif8266/nodemcuv2.html
+PLATFORM: Espressif 8266 (4.2.0) > NodeMCU 1.0 (ESP-12E Module)
+HARDWARE: ESP8266 80MHz, 80KB RAM, 4MB Flash
+PACKAGES: 
+ - framework-arduinoespressif8266 @ 3.30102.0 (3.1.2) 
+ - tool-esptool @ 2.50400.0 (5.4.0) 
+ - tool-esptoolpy @ 2.41100.260830 (4.11.0) 
+ - toolchain-xtensa @ 2.100300.220621 (10.3.0)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 50 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- ESPAsyncTCP @ 1.2.2
+|-- ESPAsyncUDP @ 0.0.0-alpha+sha.697c75a025
+|-- ESP8266PWM
+|-- ArduinoUZlib @ 0.0.1+sha.20aff95
+|-- IRremoteESP8266 @ 2.8.2
+|-- NeoPixelBus @ 2.8.4+sha.1d7ff38
+|-- ESPAsyncWebServerWLED @ 2.4.2+sha.39b830c
+|-- AsyncMqttClient @ 0.9.0
+|-- QuickEspNow @ 0.8.1+sha.2985a4a
+|-- audioreactive
+|-- seven_segment_display_reloaded
+|-- Wire @ 1.0
+|-- Hash @ 1.0
+|-- ArduinoOTA @ 1.0
+|-- DNSServer @ 1.1.1
+|-- ESP8266WiFi @ 1.0
+|-- ESP8266mDNS @ 1.2
+|-- LittleFS @ 0.1.0
+|-- SPI @ 1.0
+|-- ESP8266WebServer @ 1.0
+Building in release mode
+Compiling .pio/build/custom_build/lib381/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp.o
+Compiling .pio/build/custom_build/src/FX_fcn.cpp.o
+Compiling .pio/build/custom_build/src/FXparticleSystem.cpp.o
+Compiling .pio/build/custom_build/src/alexa.cpp.o
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:10:2: error: #error "This user mod requires MQTT to be enabled."
+   10 | #error "This user mod requires MQTT to be enabled."
+      |  ^~~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp: In member function 'void UsermodSSDR::_publishMQTTint_P(const char*, int)':
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:284:8: error: 'mqtt' was not declared in this scope
+  284 |     if(mqtt == NULL) return;
+      |        ^~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:288:41: error: 'mqttDeviceTopic' was not declared in this scope
+  288 |     sprintf_P(buffer, PSTR("%s/%S/%S"), mqttDeviceTopic, _str_name, subTopic);
+      |                                         ^~~~~~~~~~~~~~~
+wled00/FX_fcn.cpp: In member function 'void Segment::setPixelColor(int, uint32_t) const':
+wled00/FX_fcn.cpp:826:20: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+  826 |         else if (i == vLength()-1) setPixelColorXYRaw(vW-1, vH-1, col); // last i always draws bottom right corner
+      |                  ~~^~~~~~~~~~~~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:290:5: error: 'mqtt' was not declared in this scope
+  290 |     mqtt->publish(buffer, 2, true, valBuffer);
+      |     ^~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp: In member function 'void UsermodSSDR::_publishMQTTstr_P(const char*, String)':
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:295:8: error: 'mqtt' was not declared in this scope
+  295 |     if(mqtt == NULL) return;
+      |        ^~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:297:41: error: 'mqttDeviceTopic' was not declared in this scope
+  297 |     sprintf_P(buffer, PSTR("%s/%S/%S"), mqttDeviceTopic, _str_name, subTopic);
+      |                                         ^~~~~~~~~~~~~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:298:5: error: 'mqtt' was not declared in this scope
+  298 |     mqtt->publish(buffer, 2, true, Value.c_str(), Value.length());
+      |     ^~~~
+wled00/FXparticleSystem.cpp: In member function 'void ParticleSystem1D::renderLargeParticle(uint32_t, uint32_t, uint8_t, const CRGBW&, bool)':
+wled00/FXparticleSystem.cpp:1569:11: warning: unused variable 'x_offset' [-Wunused-variable]
+ 1569 |   int32_t x_offset = x_subcenter & (PS_P_RADIUS_1D - 1); // same as modulo PS_P_RADIUS but faster
+      |           ^~~~~~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp: In member function 'virtual void UsermodSSDR::onMqttConnect(bool)':
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:505:9: error: 'mqttDeviceTopic' was not declared in this scope
+  505 |     if (mqttDeviceTopic[0] != 0)
+      |         ^~~~~~~~~~~~~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:510:7: error: 'mqtt' was not declared in this scope
+  510 |       mqtt->subscribe(subBuffer, 2);
+      |       ^~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:513:9: error: 'mqttGroupTopic' was not declared in this scope
+  513 |     if (mqttGroupTopic[0] != 0)
+      |         ^~~~~~~~~~~~~~
+usermods/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp:517:7: error: 'mqtt' was not declared in this scope
+  517 |       mqtt->subscribe(subBuffer, 2);
+      |       ^~~~
+wled00/FX_fcn.cpp: At global scope:
+wled00/FX_fcn.cpp:1442:16: warning: 'uint8_t _stencil(uint8_t, uint8_t)' defined but not used [-Wunused-function]
+ 1442 | static uint8_t _stencil   (uint8_t a, uint8_t b) { return a ? a : b; } // function unused
+      |                ^~~~~~~~
+wled00/FX_fcn.cpp:1420:16: warning: 'uint8_t _add(uint8_t, uint8_t)' defined but not used [-Wunused-function]
+ 1420 | static uint8_t _add       (uint8_t a, uint8_t b) { unsigned t = a + b; return t > 255 ? 255 : t; } // function unused
+      |                ^~~~
+wled00/FX_fcn.cpp:1419:16: warning: 'uint8_t _bottom(uint8_t, uint8_t)' defined but not used [-Wunused-function]
+ 1419 | static uint8_t _bottom    (uint8_t a, uint8_t b) { return b; } // function unused
+      |                ^~~~~~~
+wled00/FX_fcn.cpp:1418:16: warning: 'uint8_t _top(uint8_t, uint8_t)' defined but not used [-Wunused-function]
+ 1418 | static uint8_t _top       (uint8_t a, uint8_t b) { return a; } // function unused
+      |                ^~~~
+*** [.pio/build/custom_build/lib381/seven_segment_display_reloaded/seven_segment_display_reloaded.cpp.o] Error 1
+Compiling .pio/build/custom_build/src/bus_manager.cpp.o
+In file included from wled00/bus_manager.cpp:16:
+wled00/bus_manager.h: In constructor 'BusDigital::BusDigital(const BusConfig&)':
+wled00/bus_manager.h:293:14: warning: 'BusDigital::_milliAmpsPerLed' will be initialized after [-Wreorder]
+  293 |     uint8_t  _milliAmpsPerLed;
+      |              ^~~~~~~~~~~~~~~~
+wled00/bus_manager.h:292:14: warning:   'uint16_t BusDigital::_milliAmpsMax' [-Wreorder]
+  292 |     uint16_t _milliAmpsMax;
+      |              ^~~~~~~~~~~~~
+wled00/bus_manager.cpp:129:1: warning:   when initialized here [-Wreorder]
+  129 | BusDigital::BusDigital(const BusConfig &bc)
+      | ^~~~~~~~~~
+In file included from wled00/bus_manager.cpp:16:
+wled00/bus_manager.h:292:14: warning: 'BusDigital::_milliAmpsMax' will be initialized after [-Wreorder]
+  292 |     uint16_t _milliAmpsMax;
+      |              ^~~~~~~~~~~~~
+wled00/bus_manager.h:290:14: warning:   'uint8_t BusDigital::_driverType' [-Wreorder]
+  290 |     uint8_t  _driverType; // 0=RMT (default), 1=I2S
+      |              ^~~~~~~~~~~
+wled00/bus_manager.cpp:129:1: warning:   when initialized here [-Wreorder]
+  129 | BusDigital::BusDigital(const BusConfig &bc)
+      | ^~~~~~~~~~
+========================== [FAILED] Took 7.91 seconds ==========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:07.911
+==================== 1 failed, 0 succeeded in 00:00:07.911 ====================
+(exit code 1)
