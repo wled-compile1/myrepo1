@@ -1,0 +1,263 @@
+Build 20261228163434576HmOFkES: https://github.com/wled/WLED/archive/refs/tags/nightly.zip, base environment esp32c3dev, hacks -
+Repo to build:
+https://github.com/wled/WLED/archive/refs/tags/nightly.zip
+Environment to build:
+[env:custom_build]
+extends = env:esp32c3dev
+build_flags = ${env:esp32c3dev.build_flags} -D DATA_PINS=7,10 -D PIXEL_COUNTS=17 -D I2CSDAPIN=8 -D I2CSCLPIN=9 -D CLIENT_SSID='"Flake_2_4_K"' -D CLIENT_PASS='"pass666wort"' -D WLED_DISABLE_ESPNOW -D WLED_NTP_ENABLED=true -D WLED_DISABLE_MQTT -D WLED_DISABLE_ALEXA -D WLED_DISABLE_HUESYNC -D WLED_DISABLE_LOXONE -D WLED_DISABLE_INFRARED -D TEMPERATURE_PIN=3
+lib_ignore =
+  ${env:esp32c3dev.lib_ignore}
+  wled-espnow
+custom_usermods = Temperature Internal_Temperature_v2 MAX17048_v2
+Hacks to apply:
+$ npm install
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'wled@17.0.0-devV5',
+npm warn EBADENGINE   required: { node: '>=22.12.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 66 packages, and audited 67 packages in 1s
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+3 moderate severity vulnerabilities
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+(exit code 0)
+$ pio run -e custom_build
+********************************************************************************
+If you like PlatformIO, please:
+- star it on GitHub > https://github.com/platformio/platformio-core
+- follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+- try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+********************************************************************************
+
+Processing custom_build (board: esp32-c3-devkitm-1; platform: https://github.com/tasmota/platform-espressif32/releases/download/2026.05.50/platform-espressif32.zip; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+*** use existing my_config.h ***
+Installing node packages
+npm ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'wled@17.0.0-devV5',
+npm warn EBADENGINE   required: { node: '>=22.12.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 66 packages, and audited 67 packages in 751ms
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+3 moderate severity vulnerabilities
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm run build
+
+> wled@17.0.0-devV5 build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+Web UI is already built
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-c3-devkitm-1.html
+PLATFORM: Espressif 32 (2026.5.50) > Espressif ESP32-C3-DevKitM-1
+HARDWARE: ESP32C3 160MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, esp-prog-2, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - contrib-piohome @ 3.4.4 
+ - framework-arduinoespressif32 @ 3.3.8+sha.f2a3fa2b 
+ - tool-esp-rom-elfs @ 2024.10.11 
+ - tool-esptoolpy @ 5.2.0 
+ - tool-riscv32-esp-elf-gdb @ 16.3.0+20250913 
+ - toolchain-riscv32-esp @ 15.2.0+20251204
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 44 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- AsyncTCP @ 3.4.10
+|-- AnimatedGIF @ 1.4.7
+|-- GifDecoder @ 1.1.0+sha.bc3af18
+|-- esp_dmx @ 4.1.0+sha.ed12a290
+|-- IRremoteESP8266 @ 2.9.0
+|-- ESPAsyncWebServerWLED @ 2.4.2+sha.ac44e32
+|-- AsyncMqttClient @ 0.9.0
+|-- esp-rx-pbuf-lifetime @ 1.0.0+sha.de1e073
+|-- Temperature
+|-- Internal_Temperature_v2
+|-- MAX17048_v2
+|-- ESPmDNS @ 3.3.8
+|-- Hash @ 3.3.8
+|-- Wire @ 3.3.8
+|-- Update @ 3.3.8
+|-- ESP_HostedOTA @ 3.3.8
+|-- WiFi @ 3.3.8
+|-- ArduinoOTA @ 3.3.8
+|-- DNSServer @ 3.3.8
+|-- Ethernet @ 3.3.8
+|-- LittleFS @ 3.3.8
+|-- SPI @ 3.3.8
+|-- wled-ADCmanager
+|-- ESP32 Async UDP @ 3.3.8
+|-- WebServer @ 3.3.8
+Building in release mode
+Compiling .pio/build/custom_build/lib903/esp-rx-pbuf-lifetime/netif_rx_pbuf.c.o
+Compiling .pio/build/custom_build/lib903/esp-rx-pbuf-lifetime/wifi_rx_release.c.o
+Compiling .pio/build/custom_build/liba41/Temperature/Temperature.cpp.o
+Compiling .pio/build/custom_build/lib8f7/Internal_Temperature_v2/Internal_Temperature_v2.cpp.o
+Compiling .pio/build/custom_build/libaef/MAX17048_v2/MAX17048_v2.cpp.o
+Compiling .pio/build/custom_build/lib982/wled_ADCmanager/wled_ADCmanager.cpp.o
+usermods/MAX17048_v2/MAX17048_v2.cpp:2:2: warning: #warning **** Included USERMOD_MAX17048 V2.0 **** [-Wcpp]
+    2 | #warning **** Included USERMOD_MAX17048 V2.0 ****
+      |  ^~~~~~~
+usermods/MAX17048_v2/MAX17048_v2.cpp: In member function 'void Usermod_MAX17048::_mqttInitialize()':
+usermods/MAX17048_v2/MAX17048_v2.cpp:65:71: error: 'mqttDeviceTopic' was not declared in this scope
+   65 |         snprintf_P(mqttBatteryVoltageTopic, 127, "%s/batteryVoltage", mqttDeviceTopic);
+      |                                                                       ^~~~~~~~~~~~~~~
+usermods/MAX17048_v2/MAX17048_v2.cpp: In member function 'void Usermod_MAX17048::_createMqttSensor(const String&, const String&, const String&, const String&)':
+usermods/MAX17048_v2/MAX17048_v2.cpp:76:54: error: 'mqttClientID' was not declared in this scope
+   76 |         String t = String("homeassistant/sensor/") + mqttClientID + "/" + name + "/config";
+      |                                                      ^~~~~~~~~~~~
+usermods/MAX17048_v2/MAX17048_v2.cpp:101:9: error: 'mqtt' was not declared in this scope
+  101 |         mqtt->publish(t.c_str(), 0, true, temp.c_str());
+      |         ^~~~
+*** [.pio/build/custom_build/libaef/MAX17048_v2/MAX17048_v2.cpp.o] Error 1
+Compiling .pio/build/custom_build/src/FX.cpp.o
+========================= [FAILED] Took 12.46 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:12.463
+==================== 1 failed, 0 succeeded in 00:00:12.463 ====================
+(exit code 1)
+Build failed, trying once more
+$ pio run -e custom_build
+Processing custom_build (board: esp32-c3-devkitm-1; platform: https://github.com/tasmota/platform-espressif32/releases/download/2026.05.50/platform-espressif32.zip; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+*** use existing my_config.h ***
+Installing node packages
+npm ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'wled@17.0.0-devV5',
+npm warn EBADENGINE   required: { node: '>=22.12.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 66 packages, and audited 67 packages in 753ms
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+3 moderate severity vulnerabilities
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm run build
+
+> wled@17.0.0-devV5 build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+Web UI is already built
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-c3-devkitm-1.html
+PLATFORM: Espressif 32 (2026.5.50) > Espressif ESP32-C3-DevKitM-1
+HARDWARE: ESP32C3 160MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, esp-prog-2, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - contrib-piohome @ 3.4.4 
+ - framework-arduinoespressif32 @ 3.3.8+sha.f2a3fa2b 
+ - tool-esp-rom-elfs @ 2024.10.11 
+ - tool-esptoolpy @ 5.2.0 
+ - tool-riscv32-esp-elf-gdb @ 16.3.0+20250913 
+ - toolchain-riscv32-esp @ 15.2.0+20251204
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 44 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- AsyncTCP @ 3.4.10
+|-- AnimatedGIF @ 1.4.7
+|-- GifDecoder @ 1.1.0+sha.bc3af18
+|-- esp_dmx @ 4.1.0+sha.ed12a290
+|-- IRremoteESP8266 @ 2.9.0
+|-- ESPAsyncWebServerWLED @ 2.4.2+sha.ac44e32
+|-- AsyncMqttClient @ 0.9.0
+|-- esp-rx-pbuf-lifetime @ 1.0.0+sha.de1e073
+|-- Temperature
+|-- Internal_Temperature_v2
+|-- MAX17048_v2
+|-- ESPmDNS @ 3.3.8
+|-- Hash @ 3.3.8
+|-- Wire @ 3.3.8
+|-- Update @ 3.3.8
+|-- ESP_HostedOTA @ 3.3.8
+|-- WiFi @ 3.3.8
+|-- ArduinoOTA @ 3.3.8
+|-- DNSServer @ 3.3.8
+|-- Ethernet @ 3.3.8
+|-- LittleFS @ 3.3.8
+|-- SPI @ 3.3.8
+|-- wled-ADCmanager
+|-- ESP32 Async UDP @ 3.3.8
+|-- WebServer @ 3.3.8
+Building in release mode
+Compiling .pio/build/custom_build/libaef/MAX17048_v2/MAX17048_v2.cpp.o
+usermods/MAX17048_v2/MAX17048_v2.cpp:2:2: warning: #warning **** Included USERMOD_MAX17048 V2.0 **** [-Wcpp]
+    2 | #warning **** Included USERMOD_MAX17048 V2.0 ****
+      |  ^~~~~~~
+Compiling .pio/build/custom_build/src/FX_2Dfcn.cpp.o
+Compiling .pio/build/custom_build/src/FX_fcn.cpp.o
+Compiling .pio/build/custom_build/src/FXparticleSystem.cpp.o
+usermods/MAX17048_v2/MAX17048_v2.cpp: In member function 'void Usermod_MAX17048::_mqttInitialize()':
+usermods/MAX17048_v2/MAX17048_v2.cpp:65:71: error: 'mqttDeviceTopic' was not declared in this scope
+   65 |         snprintf_P(mqttBatteryVoltageTopic, 127, "%s/batteryVoltage", mqttDeviceTopic);
+      |                                                                       ^~~~~~~~~~~~~~~
+usermods/MAX17048_v2/MAX17048_v2.cpp: In member function 'void Usermod_MAX17048::_createMqttSensor(const String&, const String&, const String&, const String&)':
+usermods/MAX17048_v2/MAX17048_v2.cpp:76:54: error: 'mqttClientID' was not declared in this scope
+   76 |         String t = String("homeassistant/sensor/") + mqttClientID + "/" + name + "/config";
+      |                                                      ^~~~~~~~~~~~
+usermods/MAX17048_v2/MAX17048_v2.cpp:101:9: error: 'mqtt' was not declared in this scope
+  101 |         mqtt->publish(t.c_str(), 0, true, temp.c_str());
+      |         ^~~~
+*** [.pio/build/custom_build/libaef/MAX17048_v2/MAX17048_v2.cpp.o] Error 1
+========================== [FAILED] Took 9.64 seconds ==========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:09.643
+==================== 1 failed, 0 succeeded in 00:00:09.643 ====================
+(exit code 1)
