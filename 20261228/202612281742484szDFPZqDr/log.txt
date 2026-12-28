@@ -1,0 +1,294 @@
+Build 202612281742484szDFPZqDr: https://github.com/wled/WLED/archive/refs/tags/v16.1.0.zip, base environment esp32s3dev_8MB_opi, hacks -
+Repo to build:
+https://github.com/wled/WLED/archive/refs/tags/v16.1.0.zip
+Environment to build:
+[env:custom_build]
+extends = env:esp32s3dev_8MB_opi
+board_build.flash_mode = dio
+board_build.f_flash = 80000000L
+board_upload.flash_size = 16MB
+board_build.mcu = esp32
+board_build.f_cpu = 240000000L
+board_build.psram_type = qspi
+board_build.arduino.memory_type = dio_qspi
+board_build.partitions = ${esp32.big_partitions}
+build_flags = ${env:esp32s3dev_8MB_opi.build_flags} -D BOARD_HAS_PSRAM -D WLED_DISABLE_BROWNOUT_DET -D WLED_DISABLE_ESPNOW -D WLED_DISABLE_2D
+custom_usermods = audioreactive AHT10_v2
+Hacks to apply:
+$ npm install
+
+added 68 packages, and audited 69 packages in 939ms
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (3 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+(exit code 0)
+$ pio run -e custom_build
+********************************************************************************
+If you like PlatformIO, please:
+- star it on GitHub > https://github.com/platformio/platformio-core
+- follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+- try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+********************************************************************************
+
+Processing custom_build (board: esp32-s3-devkitc-1; platform: https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip; framework: arduino)
+--------------------------------------------------------------------------------
+Library Manager: Installing SPI
+Verbose mode can be enabled via `-v, --verbose` option
+*** use existing my_config.h ***
+Installing node packages
+npm ci
+
+added 68 packages, and audited 69 packages in 571ms
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (3 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm run build
+
+> wled@16.1.0 build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+Web UI is already built
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-s3-devkitc-1.html
+PLATFORM: Espressif 32 (2024.6.0) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+HARDWARE: ESP32 240MHz, 320KB RAM, 8MB Flash
+DEBUG: Current (esp-builtin) On-board (esp-builtin) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 2.0.18+sha.8ba0dc0 
+ - tool-esptoolpy @ 4.7.4 
+ - tool-mklittlefs @ 3.2.0 
+ - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 42 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- AsyncTCP @ 3.4.7
+|-- AnimatedGIF @ 1.4.7
+|-- GifDecoder @ 1.1.0+sha.bc3af18
+|-- esp_dmx @ 3.1.1+sha.47db25d8
+|-- esp-mdns-fix @ 0.0.0+sha.4c99bef
+|-- IRremoteESP8266 @ 2.8.2
+|-- NeoPixelBus @ 2.8.4+sha.1d7ff38
+|-- ESPAsyncWebServerWLED @ 2.4.2+sha.39b830c
+|-- AsyncMqttClient @ 0.9.0
+|-- QuickEspNow @ 0.8.1+sha.2985a4a
+|-- audioreactive
+|-- AHT10_v2
+|-- ESPmDNS @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Update @ 2.0.0
+|-- ArduinoOTA @ 2.0.0
+|-- DNSServer @ 2.0.0
+|-- Ethernet @ 2.0.0
+|-- LittleFS @ 2.0.0
+|-- SPI @ 2.0.0
+|-- WiFi @ 2.0.0
+|-- NeoESP32RmtHI
+|-- ESP32 Async UDP @ 2.0.0
+|-- WebServer @ 2.0.0
+Building in release mode
+Compiling .pio/build/custom_build/lib47b/esp-mdns-fix/mdns.c.o
+Compiling .pio/build/custom_build/lib47b/esp-mdns-fix/mdns_console.c.o
+Compiling .pio/build/custom_build/lib47b/esp-mdns-fix/mdns_networking_lwip.c.o
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_netif/include/esp_netif.h:20,
+                 from .pio/libdeps/custom_build/esp-mdns-fix/include/mdns.h:13,
+                 from .pio/libdeps/custom_build/esp-mdns-fix/src/mdns_console.c:10:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_wifi_types.h:416:12: error: duplicate member 'noise_floor'
+     signed noise_floor:8;         /**< noise floor of Radio Frequency Module(RF). unit: dBm*/
+            ^~~~~~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include/esp_event_legacy.h:21,
+                 from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include/esp_event.h:28,
+                 from .pio/libdeps/custom_build/esp-mdns-fix/src/mdns.c:14:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_wifi_types.h:416:12: error: duplicate member 'noise_floor'
+     signed noise_floor:8;         /**< noise floor of Radio Frequency Module(RF). unit: dBm*/
+            ^~~~~~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include/esp_event_legacy.h:21,
+                 from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include/esp_event.h:28,
+                 from .pio/libdeps/custom_build/esp-mdns-fix/src/mdns_networking_lwip.c:20:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_wifi_types.h:416:12: error: duplicate member 'noise_floor'
+     signed noise_floor:8;         /**< noise floor of Radio Frequency Module(RF). unit: dBm*/
+            ^~~~~~~~~~~
+*** [.pio/build/custom_build/lib47b/esp-mdns-fix/mdns_console.c.o] Error 1
+*** [.pio/build/custom_build/lib47b/esp-mdns-fix/mdns_networking_lwip.c.o] Error 1
+*** [.pio/build/custom_build/lib47b/esp-mdns-fix/mdns.c.o] Error 1
+Compiling .pio/build/custom_build/lib849/audioreactive/audio_reactive.cpp.o
+In file included from usermods/audioreactive/audio_reactive.cpp:164:
+usermods/audioreactive/audio_source.h:788:8: warning: #warning FIX ME! Please. [-Wcpp]
+       #warning FIX ME! Please.
+        ^~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include/esp_event_legacy.h:21,
+                 from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include/esp_event.h:28,
+                 from /home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/HWCDC.h:20,
+                 from /home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/HardwareSerial.h:54,
+                 from /home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h:196,
+                 from wled00/wled.h:77,
+                 from usermods/audioreactive/audio_reactive.cpp:2:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_wifi_types.h:416:24: error: redeclaration of 'int <unnamed struct>::noise_floor'
+     signed noise_floor:8;         /**< noise floor of Radio Frequency Module(RF). unit: dBm*/
+                        ^
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_wifi_types.h:403:24: note: previous declaration 'int <unnamed struct>::noise_floor'
+     signed noise_floor:8;         /**< noise floor of Radio Frequency Module(RF). unit: dBm*/
+                        ^
+*** [.pio/build/custom_build/lib849/audioreactive/audio_reactive.cpp.o] Error 1
+========================== [FAILED] Took 3.97 seconds ==========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:03.967
+==================== 1 failed, 0 succeeded in 00:00:03.967 ====================
+(exit code 1)
+Build failed, trying once more
+$ pio run -e custom_build
+Processing custom_build (board: esp32-s3-devkitc-1; platform: https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip; framework: arduino)
+--------------------------------------------------------------------------------
+Library Manager: Installing SPI
+Verbose mode can be enabled via `-v, --verbose` option
+*** use existing my_config.h ***
+Installing node packages
+npm ci
+
+added 68 packages, and audited 69 packages in 551ms
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (3 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm run build
+
+> wled@16.1.0 build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+Web UI is already built
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-s3-devkitc-1.html
+PLATFORM: Espressif 32 (2024.6.0) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+HARDWARE: ESP32 240MHz, 320KB RAM, 8MB Flash
+DEBUG: Current (esp-builtin) On-board (esp-builtin) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 2.0.18+sha.8ba0dc0 
+ - tool-esptoolpy @ 4.7.4 
+ - tool-mklittlefs @ 3.2.0 
+ - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 42 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- AsyncTCP @ 3.4.7
+|-- AnimatedGIF @ 1.4.7
+|-- GifDecoder @ 1.1.0+sha.bc3af18
+|-- esp_dmx @ 3.1.1+sha.47db25d8
+|-- esp-mdns-fix @ 0.0.0+sha.4c99bef
+|-- IRremoteESP8266 @ 2.8.2
+|-- NeoPixelBus @ 2.8.4+sha.1d7ff38
+|-- ESPAsyncWebServerWLED @ 2.4.2+sha.39b830c
+|-- AsyncMqttClient @ 0.9.0
+|-- QuickEspNow @ 0.8.1+sha.2985a4a
+|-- audioreactive
+|-- AHT10_v2
+|-- ESPmDNS @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Update @ 2.0.0
+|-- ArduinoOTA @ 2.0.0
+|-- DNSServer @ 2.0.0
+|-- Ethernet @ 2.0.0
+|-- LittleFS @ 2.0.0
+|-- SPI @ 2.0.0
+|-- WiFi @ 2.0.0
+|-- NeoESP32RmtHI
+|-- ESP32 Async UDP @ 2.0.0
+|-- WebServer @ 2.0.0
+Building in release mode
+Compiling .pio/build/custom_build/lib47b/esp-mdns-fix/mdns.c.o
+Compiling .pio/build/custom_build/lib47b/esp-mdns-fix/mdns_console.c.o
+Compiling .pio/build/custom_build/lib47b/esp-mdns-fix/mdns_networking_lwip.c.o
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_netif/include/esp_netif.h:20,
+                 from .pio/libdeps/custom_build/esp-mdns-fix/include/mdns.h:13,
+                 from .pio/libdeps/custom_build/esp-mdns-fix/src/mdns_console.c:10:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_wifi_types.h:416:12: error: duplicate member 'noise_floor'
+     signed noise_floor:8;         /**< noise floor of Radio Frequency Module(RF). unit: dBm*/
+            ^~~~~~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include/esp_event_legacy.h:21,
+                 from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include/esp_event.h:28,
+                 from .pio/libdeps/custom_build/esp-mdns-fix/src/mdns.c:14:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_wifi_types.h:416:12: error: duplicate member 'noise_floor'
+     signed noise_floor:8;         /**< noise floor of Radio Frequency Module(RF). unit: dBm*/
+            ^~~~~~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include/esp_event_legacy.h:21,
+                 from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include/esp_event.h:28,
+                 from .pio/libdeps/custom_build/esp-mdns-fix/src/mdns_networking_lwip.c:20:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_wifi_types.h:416:12: error: duplicate member 'noise_floor'
+     signed noise_floor:8;         /**< noise floor of Radio Frequency Module(RF). unit: dBm*/
+            ^~~~~~~~~~~
+*** [.pio/build/custom_build/lib47b/esp-mdns-fix/mdns_console.c.o] Error 1
+*** [.pio/build/custom_build/lib47b/esp-mdns-fix/mdns.c.o] Error 1
+*** [.pio/build/custom_build/lib47b/esp-mdns-fix/mdns_networking_lwip.c.o] Error 1
+Compiling .pio/build/custom_build/lib849/audioreactive/audio_reactive.cpp.o
+In file included from usermods/audioreactive/audio_reactive.cpp:164:
+usermods/audioreactive/audio_source.h:788:8: warning: #warning FIX ME! Please. [-Wcpp]
+       #warning FIX ME! Please.
+        ^~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include/esp_event_legacy.h:21,
+                 from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include/esp_event.h:28,
+                 from /home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/HWCDC.h:20,
+                 from /home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/HardwareSerial.h:54,
+                 from /home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h:196,
+                 from wled00/wled.h:77,
+                 from usermods/audioreactive/audio_reactive.cpp:2:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_wifi_types.h:416:24: error: redeclaration of 'int <unnamed struct>::noise_floor'
+     signed noise_floor:8;         /**< noise floor of Radio Frequency Module(RF). unit: dBm*/
+                        ^
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_wifi_types.h:403:24: note: previous declaration 'int <unnamed struct>::noise_floor'
+     signed noise_floor:8;         /**< noise floor of Radio Frequency Module(RF). unit: dBm*/
+                        ^
+*** [.pio/build/custom_build/lib849/audioreactive/audio_reactive.cpp.o] Error 1
+========================== [FAILED] Took 3.98 seconds ==========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   FAILED    00:00:03.978
+==================== 1 failed, 0 succeeded in 00:00:03.978 ====================
+(exit code 1)
