@@ -1,0 +1,55 @@
+Build 20261228165147NZH1QjLItp: https://github.com/wled/WLED/archive/refs/tags/nightly.zip, base environment esp32c3dev, hacks 0
+Repo to build:
+https://github.com/wled/WLED/archive/refs/tags/nightly.zip
+Environment to build:
+[env:custom_build]
+extends = env:esp32c3dev
+build_flags = ${env:esp32c3dev.build_flags} -D DATA_PINS=7,10 -D PIXEL_COUNTS=17 -D I2CSDAPIN=8 -D I2CSCLPIN=9 -D WLED_DISABLE_ESPNOW -D WLED_NTP_ENABLED=true -D WLED_DISABLE_ALEXA -D WLED_DISABLE_HUESYNC -D WLED_DISABLE_LOXONE -D WLED_DISABLE_INFRARED -D TEMPERATURE_PIN=3 DEBUG_PRINTF_P(PSTR("Battery Voltage: %.*fV\n"), (int)VoltageDecimals, lastBattVoltage);
+lib_ignore =
+  ${env:esp32c3dev.lib_ignore}
+  wled-espnow
+custom_usermods = Temperature Internal_Temperature_v2 MAX17048_v2
+Hacks to apply:
+0
+Apply hack 0: Increase number of 2-pin LED busses from 1 to 4 [WLED >=0.15.x, hack to settings_leds.htm]
+  cannot apply: text not found in wled00/data/settings_leds.htm
+$ npm install
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'wled@17.0.0-devV5',
+npm warn EBADENGINE   required: { node: '>=22.12.0' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 66 packages, and audited 67 packages in 892ms
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+3 moderate severity vulnerabilities
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+(exit code 0)
+pio project config failed:
+InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-nightly/platformio.ini' (project configuration file): ''%' must be followed by '%' or '(', found: '%.*fV\\n"), (int)VoltageDecimals, lastBattVoltage);''
+pio project metadata failed:
+InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-nightly/platformio.ini' (project configuration file): ''%' must be followed by '%' or '(', found: '%.*fV\\n"), (int)VoltageDecimals, lastBattVoltage);''
+$ pio run -e custom_build
+********************************************************************************
+If you like PlatformIO, please:
+- star it on GitHub > https://github.com/platformio/platformio-core
+- follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+- try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+********************************************************************************
+
+InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-nightly/platformio.ini' (project configuration file): ''%' must be followed by '%' or '(', found: '%.*fV\\n"), (int)VoltageDecimals, lastBattVoltage);''
+(exit code 1)
+Build failed, trying once more
+$ pio run -e custom_build
+InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-nightly/platformio.ini' (project configuration file): ''%' must be followed by '%' or '(', found: '%.*fV\\n"), (int)VoltageDecimals, lastBattVoltage);''
+(exit code 1)
