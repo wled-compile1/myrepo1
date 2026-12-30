@@ -1,0 +1,54 @@
+Build 20261230020221Bu8ktzKTwn: https://github.com/wled/WLED/archive/refs/tags/v16.1.0.zip, base environment esp8266_2m, hacks -
+Repo to build:
+https://github.com/wled/WLED/archive/refs/tags/v16.1.0.zip
+Environment to build:
+[env:custom_build]
+extends = env:esp8266_2m
+build_flags = ${env:esp8266_2m.build_flags} build_flags =
+    ${common.build_flags_esp8266}
+    -D USERMOD_BH1750
+lib_deps = 
+  ${env:esp8266_2m.lib_deps}
+  lib_deps =
+  ${esp8266.lib_deps}
+  claws/BH1750 @ ^1.2.0
+custom_usermods =
+Hacks to apply:
+$ npm install
+
+added 68 packages, and audited 69 packages in 1s
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+7 vulnerabilities (3 moderate, 4 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues possible (including breaking changes), run:
+  npm audit fix --force
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+(exit code 0)
+pio project config failed:
+InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini' (project configuration file): 'No option 'build_flags_esp8266' in section: 'common''
+pio project metadata failed:
+InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini' (project configuration file): 'No option 'build_flags_esp8266' in section: 'common''
+$ pio run -e custom_build
+********************************************************************************
+If you like PlatformIO, please:
+- star it on GitHub > https://github.com/platformio/platformio-core
+- follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+- try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+********************************************************************************
+
+InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini' (project configuration file): 'No option 'build_flags_esp8266' in section: 'common''
+(exit code 1)
+Build failed, trying once more
+$ pio run -e custom_build
+InvalidProjectConfError: Invalid '/home/runner/work/myrepo1/myrepo1/src/WLED-16.1.0/platformio.ini' (project configuration file): 'No option 'build_flags_esp8266' in section: 'common''
+(exit code 1)
